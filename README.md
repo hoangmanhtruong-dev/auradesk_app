@@ -8,6 +8,7 @@
 
 [![CI](https://github.com/hoangmanhtruong-dev/auradesk_app/actions/workflows/ci.yml/badge.svg)](https://github.com/hoangmanhtruong-dev/auradesk_app/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/hoangmanhtruong-dev/auradesk_app?label=release)](https://github.com/hoangmanhtruong-dev/auradesk_app/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2011-0078D4?logo=windows11&logoColor=white)
 ![Tauri](https://img.shields.io/badge/Tauri-v2-24C8DB?logo=tauri&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white)
@@ -187,4 +188,4 @@ Xem [CHANGELOG.md](CHANGELOG.md) và trang [Releases](https://github.com/hoangma
 
 ## Giấy phép
 
-Chưa áp dụng giấy phép mã nguồn mở. Mã nguồn được công khai để tham khảo; mọi quyền thuộc về tác giả.
+Phát hành theo [giấy phép MIT](LICENSE).
