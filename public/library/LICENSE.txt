@@ -1,0 +1,14 @@
+AuraDesk original procedural artwork
+
+All generated artwork in this directory (36 collections, wallpapers, cursors, icons, and previews) is dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+To the extent legally possible, copyright and related rights are waived. Where a waiver is not possible, an unconditional, royalty-free license to use, modify and distribute for any purpose is granted. No warranty is provided.
+Sources: scripts/generate-library.py, scripts/generate_cloud_themes.py, scripts/generate_themed_cursors.py, scripts/generate_themed_icons.py. No external third-party artwork or fonts used.
+
+
+geo/cities.json
+---------------
+City names and coordinates from GeoNames (https://www.geonames.org/), licensed under
+Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Changes: filtered to Vietnamese cities with population >= 15,000 and other cities with
+population >= 50,000; fields reduced to name, country, coordinates, population and one
+Vietnamese alternate name.

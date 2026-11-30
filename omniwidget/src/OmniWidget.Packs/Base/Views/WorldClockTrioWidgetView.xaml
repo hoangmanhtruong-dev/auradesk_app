@@ -1,0 +1,398 @@
+<UserControl x:Class="OmniWidget.Packs.Base.Views.WorldClockTrioWidgetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="172" d:DesignWidth="356"
+             Width="356" Height="172">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/StandByWidgetTokens.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Outer Bezel Chassis: Opaque OLED 26 DIP squircle, 1 DIP machine border -->
+    <Border x:Name="ChassisBorder"
+            Width="356" Height="172"
+            CornerRadius="26"
+            BorderThickness="1"
+            BorderBrush="{StaticResource StandBy.Border.Machine}"
+            Background="{StaticResource StandBy.ChassisGradient}"
+            SnapsToDevicePixels="True">
+
+        <!-- Inner Top Highlight: hairline top border (no blur, zero effect overhead) -->
+        <Border CornerRadius="25"
+                BorderThickness="1,1,1,0"
+                BorderBrush="{StaticResource StandBy.Border.TopHighlight}"
+                Padding="12,9,12,9">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- Header -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Trio Dial Bento Panels -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header: Green LED + WORLD CLOCKS stamp and LOCAL SYNC badge -->
+                <DockPanel Grid.Row="0" LastChildFill="False" Margin="2,0,2,6">
+                    <!-- Left: Green LED + WORLD CLOCKS label -->
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <Border Width="6" Height="6"
+                                CornerRadius="3"
+                                Background="{StaticResource StandBy.Accent.Green}"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Text="WORLD CLOCKS"
+                                   FontFamily="{StaticResource StandBy.Font.Mono}"
+                                   FontSize="9"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource StandBy.Text.Tertiary}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Right: LOCAL SYNC mono stamp -->
+                    <Border DockPanel.Dock="Right"
+                            Background="{StaticResource StandBy.Surface.Keycap}"
+                            BorderBrush="{StaticResource StandBy.Border.Keycap}"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Padding="6,1.5"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="LOCAL SYNC"
+                                   FontFamily="{StaticResource StandBy.Font.Mono}"
+                                   FontSize="8"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource StandBy.Text.Secondary}"/>
+                    </Border>
+                </DockPanel>
+
+                <!-- Trio Bento Panels: Hà Nội, Tokyo, New York -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 1. HÀ NỘI (Local Reference - Orange Accent) -->
+                    <Border Grid.Column="0"
+                            Background="{StaticResource StandBy.Surface.OledElevated}"
+                            BorderBrush="{StaticResource StandBy.Border.Keycap}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="6,7,6,6"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Mini Analog Dial (50x50) -->
+                            <Border Grid.Row="0"
+                                    Width="50" Height="50"
+                                    CornerRadius="25"
+                                    Background="{StaticResource StandBy.Surface.OledDeep}"
+                                    BorderBrush="{StaticResource StandBy.Border.Keycap}"
+                                    BorderThickness="1"
+                                    HorizontalAlignment="Center"
+                                    SnapsToDevicePixels="True">
+                                <Canvas Width="50" Height="50" ClipToBounds="True">
+                                    <!-- 4 Primary Cardinal Tick Marks (12, 6, 3, 9) -->
+                                    <Line X1="25" Y1="3" X2="25" Y2="7" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+                                    <Line X1="25" Y1="43" X2="25" Y2="47" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+                                    <Line X1="43" Y1="25" X2="47" Y2="25" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+                                    <Line X1="3" Y1="25" X2="7" Y2="25" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+
+                                    <!-- 8 Secondary Subtle Ticks -->
+                                    <Ellipse Width="2" Height="2" Canvas.Left="35" Canvas.Top="7" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="41" Canvas.Top="14" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="41" Canvas.Top="34" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="35" Canvas.Top="41" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="13" Canvas.Top="41" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="7" Canvas.Top="34" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="7" Canvas.Top="14" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="13" Canvas.Top="7" Fill="#48484F"/>
+
+                                    <!-- Hour Hand -->
+                                    <Line X1="25" Y1="25" X2="25" Y2="13"
+                                          Stroke="{StaticResource StandBy.Text.Primary}"
+                                          StrokeThickness="2"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          SnapsToDevicePixels="True">
+                                        <Line.RenderTransform>
+                                            <RotateTransform Angle="{Binding HanoiHourAngle}" CenterX="25" CenterY="25"/>
+                                        </Line.RenderTransform>
+                                    </Line>
+
+                                    <!-- Minute Hand -->
+                                    <Line X1="25" Y1="25" X2="25" Y2="8"
+                                          Stroke="{StaticResource StandBy.Text.Primary}"
+                                          StrokeThickness="1.5"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          SnapsToDevicePixels="True">
+                                        <Line.RenderTransform>
+                                            <RotateTransform Angle="{Binding HanoiMinuteAngle}" CenterX="25" CenterY="25"/>
+                                        </Line.RenderTransform>
+                                    </Line>
+
+                                    <!-- Local Pivot Pin (Orange Accent) -->
+                                    <Ellipse Width="4" Height="4"
+                                             Fill="{StaticResource StandBy.Accent.Orange}"
+                                             Canvas.Left="23" Canvas.Top="23"/>
+                                </Canvas>
+                            </Border>
+
+                            <!-- Digital Time HH:mm -->
+                            <TextBlock Grid.Row="1"
+                                       Text="{Binding HanoiTimeFormatted}"
+                                       FontFamily="{StaticResource StandBy.Font.Display}"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource StandBy.Text.Primary}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0"/>
+
+                            <!-- City Name: HÀ NỘI (Orange Accent) -->
+                            <TextBlock Grid.Row="2"
+                                       Text="HÀ NỘI"
+                                       FontFamily="{StaticResource StandBy.Font.Display}"
+                                       FontSize="9"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource StandBy.Accent.Orange}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,1,0,0"/>
+
+                            <!-- Day Delta Label -->
+                            <TextBlock Grid.Row="3"
+                                       Text="{Binding HanoiDayDelta}"
+                                       FontFamily="{StaticResource StandBy.Font.Mono}"
+                                       FontSize="8"
+                                       Foreground="{StaticResource StandBy.Text.Secondary}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,1,0,0"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- 2. TOKYO (Monochrome Secondary) -->
+                    <Border Grid.Column="2"
+                            Background="{StaticResource StandBy.Surface.OledElevated}"
+                            BorderBrush="{StaticResource StandBy.Border.Keycap}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="6,7,6,6"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Mini Analog Dial (50x50) -->
+                            <Border Grid.Row="0"
+                                    Width="50" Height="50"
+                                    CornerRadius="25"
+                                    Background="{StaticResource StandBy.Surface.OledDeep}"
+                                    BorderBrush="{StaticResource StandBy.Border.Keycap}"
+                                    BorderThickness="1"
+                                    HorizontalAlignment="Center"
+                                    SnapsToDevicePixels="True">
+                                <Canvas Width="50" Height="50" ClipToBounds="True">
+                                    <!-- 4 Primary Cardinal Tick Marks -->
+                                    <Line X1="25" Y1="3" X2="25" Y2="7" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+                                    <Line X1="25" Y1="43" X2="25" Y2="47" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+                                    <Line X1="43" Y1="25" X2="47" Y2="25" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+                                    <Line X1="3" Y1="25" X2="7" Y2="25" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+
+                                    <!-- 8 Secondary Subtle Ticks -->
+                                    <Ellipse Width="2" Height="2" Canvas.Left="35" Canvas.Top="7" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="41" Canvas.Top="14" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="41" Canvas.Top="34" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="35" Canvas.Top="41" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="13" Canvas.Top="41" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="7" Canvas.Top="34" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="7" Canvas.Top="14" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="13" Canvas.Top="7" Fill="#48484F"/>
+
+                                    <!-- Hour Hand -->
+                                    <Line X1="25" Y1="25" X2="25" Y2="13"
+                                          Stroke="{StaticResource StandBy.Text.Primary}"
+                                          StrokeThickness="2"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          SnapsToDevicePixels="True">
+                                        <Line.RenderTransform>
+                                            <RotateTransform Angle="{Binding TokyoHourAngle}" CenterX="25" CenterY="25"/>
+                                        </Line.RenderTransform>
+                                    </Line>
+
+                                    <!-- Minute Hand -->
+                                    <Line X1="25" Y1="25" X2="25" Y2="8"
+                                          Stroke="{StaticResource StandBy.Text.Primary}"
+                                          StrokeThickness="1.5"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          SnapsToDevicePixels="True">
+                                        <Line.RenderTransform>
+                                            <RotateTransform Angle="{Binding TokyoMinuteAngle}" CenterX="25" CenterY="25"/>
+                                        </Line.RenderTransform>
+                                    </Line>
+
+                                    <!-- Pivot Pin (Mono) -->
+                                    <Ellipse Width="4" Height="4"
+                                             Fill="{StaticResource StandBy.Text.Secondary}"
+                                             Canvas.Left="23" Canvas.Top="23"/>
+                                </Canvas>
+                            </Border>
+
+                            <!-- Digital Time HH:mm -->
+                            <TextBlock Grid.Row="1"
+                                       Text="{Binding TokyoTimeFormatted}"
+                                       FontFamily="{StaticResource StandBy.Font.Display}"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource StandBy.Text.Primary}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0"/>
+
+                            <!-- City Name: TOKYO -->
+                            <TextBlock Grid.Row="2"
+                                       Text="TOKYO"
+                                       FontFamily="{StaticResource StandBy.Font.Display}"
+                                       FontSize="9"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource StandBy.Text.Secondary}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,1,0,0"/>
+
+                            <!-- Day Delta Label -->
+                            <TextBlock Grid.Row="3"
+                                       Text="{Binding TokyoDayDelta}"
+                                       FontFamily="{StaticResource StandBy.Font.Mono}"
+                                       FontSize="8"
+                                       Foreground="{StaticResource StandBy.Text.Secondary}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,1,0,0"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- 3. NEW YORK (Monochrome Secondary) -->
+                    <Border Grid.Column="4"
+                            Background="{StaticResource StandBy.Surface.OledElevated}"
+                            BorderBrush="{StaticResource StandBy.Border.Keycap}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="6,7,6,6"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Mini Analog Dial (50x50) -->
+                            <Border Grid.Row="0"
+                                    Width="50" Height="50"
+                                    CornerRadius="25"
+                                    Background="{StaticResource StandBy.Surface.OledDeep}"
+                                    BorderBrush="{StaticResource StandBy.Border.Keycap}"
+                                    BorderThickness="1"
+                                    HorizontalAlignment="Center"
+                                    SnapsToDevicePixels="True">
+                                <Canvas Width="50" Height="50" ClipToBounds="True">
+                                    <!-- 4 Primary Cardinal Tick Marks -->
+                                    <Line X1="25" Y1="3" X2="25" Y2="7" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+                                    <Line X1="25" Y1="43" X2="25" Y2="47" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+                                    <Line X1="43" Y1="25" X2="47" Y2="25" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+                                    <Line X1="3" Y1="25" X2="7" Y2="25" Stroke="#8E8E93" StrokeThickness="1.5" SnapsToDevicePixels="True"/>
+
+                                    <!-- 8 Secondary Subtle Ticks -->
+                                    <Ellipse Width="2" Height="2" Canvas.Left="35" Canvas.Top="7" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="41" Canvas.Top="14" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="41" Canvas.Top="34" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="35" Canvas.Top="41" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="13" Canvas.Top="41" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="7" Canvas.Top="34" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="7" Canvas.Top="14" Fill="#48484F"/>
+                                    <Ellipse Width="2" Height="2" Canvas.Left="13" Canvas.Top="7" Fill="#48484F"/>
+
+                                    <!-- Hour Hand -->
+                                    <Line X1="25" Y1="25" X2="25" Y2="13"
+                                          Stroke="{StaticResource StandBy.Text.Primary}"
+                                          StrokeThickness="2"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          SnapsToDevicePixels="True">
+                                        <Line.RenderTransform>
+                                            <RotateTransform Angle="{Binding NewYorkHourAngle}" CenterX="25" CenterY="25"/>
+                                        </Line.RenderTransform>
+                                    </Line>
+
+                                    <!-- Minute Hand -->
+                                    <Line X1="25" Y1="25" X2="25" Y2="8"
+                                          Stroke="{StaticResource StandBy.Text.Primary}"
+                                          StrokeThickness="1.5"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          SnapsToDevicePixels="True">
+                                        <Line.RenderTransform>
+                                            <RotateTransform Angle="{Binding NewYorkMinuteAngle}" CenterX="25" CenterY="25"/>
+                                        </Line.RenderTransform>
+                                    </Line>
+
+                                    <!-- Pivot Pin (Mono) -->
+                                    <Ellipse Width="4" Height="4"
+                                             Fill="{StaticResource StandBy.Text.Secondary}"
+                                             Canvas.Left="23" Canvas.Top="23"/>
+                                </Canvas>
+                            </Border>
+
+                            <!-- Digital Time HH:mm -->
+                            <TextBlock Grid.Row="1"
+                                       Text="{Binding NewYorkTimeFormatted}"
+                                       FontFamily="{StaticResource StandBy.Font.Display}"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource StandBy.Text.Primary}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0"/>
+
+                            <!-- City Name: NEW YORK -->
+                            <TextBlock Grid.Row="2"
+                                       Text="NEW YORK"
+                                       FontFamily="{StaticResource StandBy.Font.Display}"
+                                       FontSize="9"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource StandBy.Text.Secondary}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,1,0,0"/>
+
+                            <!-- Day Delta Label -->
+                            <TextBlock Grid.Row="3"
+                                       Text="{Binding NewYorkDayDelta}"
+                                       FontFamily="{StaticResource StandBy.Font.Mono}"
+                                       FontSize="8"
+                                       Foreground="{StaticResource StandBy.Text.Secondary}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,1,0,0"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

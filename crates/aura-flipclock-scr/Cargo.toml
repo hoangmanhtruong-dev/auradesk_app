@@ -1,0 +1,20 @@
+[package]
+name = "aura-flipclock-scr"
+version = "1.1.0"
+edition = "2021"
+build = "build.rs"
+
+[[bin]]
+name = "AuraFlipClock"
+path = "src/main.rs"
+
+[dependencies]
+aura-win32 = { path = "../aura-win32" }
+windows = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+] }

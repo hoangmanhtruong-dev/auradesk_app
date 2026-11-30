@@ -1,0 +1,14 @@
+<Application x:Class="OmniWidget.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/BentoTheme.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/SpatialTokens.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/HardwareStandByTheme.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/StandByWidgetTokens.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

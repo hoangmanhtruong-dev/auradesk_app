@@ -1,0 +1,209 @@
+<UserControl x:Class="OmniWidget.Packs.PCMaster.Views.MusicCoverflowWidgetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:controls="clr-namespace:OmniWidget.UI.Controls;assembly=OmniWidget.UI"
+             mc:Ignorable="d" 
+             d:DesignHeight="172" d:DesignWidth="356"
+             Width="356" Height="172">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/LiveWidgetTokens.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="PlayerControlButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Padding" Value="4"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="#22FFFFFF"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Lumen Frosted Glass Container -->
+    <controls:LumenGlassPanel CornerRadius="22" Padding="14,10,14,10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <!-- Row 0: 3D Coverflow Carousel Section -->
+                <RowDefinition Height="82"/>
+                <!-- Row 1: Track Details & Timeline -->
+                <RowDefinition Height="Auto"/>
+                <!-- Row 2: Media Playback Buttons -->
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Row 0: 3D Coverflow Carousel -->
+            <Grid Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- 1. Left Angled Album (Previous Track) -->
+                <Button Command="{Binding SkipPreviousCommand}"
+                        Style="{StaticResource PlayerControlButtonStyle}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Margin="-64,0,0,0">
+                    <Border Width="60" Height="60" 
+                            CornerRadius="10" 
+                            Background="{Binding PreviousTrack.CoverColorHex}" 
+                            BorderBrush="#33FFFFFF" 
+                            BorderThickness="1"
+                            Opacity="0.45"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform ScaleX="0.8" ScaleY="0.8"/>
+                                <SkewTransform AngleY="-12"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <TextBlock Text="&#xE767;" FontFamily="{StaticResource LiveWidget.Font.Icons}" FontSize="20" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Button>
+
+                <!-- 2. Right Angled Album (Next Track) -->
+                <Button Command="{Binding SkipNextCommand}"
+                        Style="{StaticResource PlayerControlButtonStyle}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,-64,0">
+                    <Border Width="60" Height="60" 
+                            CornerRadius="10" 
+                            Background="{Binding NextTrack.CoverColorHex}" 
+                            BorderBrush="#33FFFFFF" 
+                            BorderThickness="1"
+                            Opacity="0.45"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform ScaleX="0.8" ScaleY="0.8"/>
+                                <SkewTransform AngleY="12"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <TextBlock Text="&#xE767;" FontFamily="{StaticResource LiveWidget.Font.Icons}" FontSize="20" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Button>
+
+                <!-- 3. Center Hero Album (Current Track) -->
+                <Border Width="76" Height="76" 
+                        CornerRadius="14" 
+                        Background="{Binding CurrentTrack.CoverColorHex}" 
+                        BorderBrush="#88FFFFFF" 
+                        BorderThickness="1.5"
+                        Panel.ZIndex="10"
+                        SnapsToDevicePixels="True">
+                    <Grid>
+                        <!-- Vinyl subtle groove circles -->
+                        <Ellipse Width="60" Height="60" Stroke="#15FFFFFF" StrokeThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Ellipse Width="44" Height="44" Stroke="#15FFFFFF" StrokeThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <!-- Center Label -->
+                        <Border Width="24" Height="24" CornerRadius="12" Background="#33000000" BorderBrush="#33FFFFFF" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource LiveWidget.Font.Icons}" FontSize="11" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Row 1: Track Details & Timeline Seekbar -->
+            <StackPanel Grid.Row="1" Margin="0,4,0,0">
+                <!-- Track Title & Artist -->
+                <DockPanel LastChildFill="True">
+                    <TextBlock DockPanel.Dock="Top" 
+                               Text="{Binding CurrentTrack.Title}" 
+                               FontSize="11" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource LumenTextPrimary}" 
+                               HorizontalAlignment="Center" 
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock DockPanel.Dock="Bottom" 
+                               Text="{Binding CurrentTrack.Artist}" 
+                               FontSize="9" 
+                               FontWeight="SemiBold" 
+                               Foreground="{StaticResource LumenTextSecondary}" 
+                               HorizontalAlignment="Center" 
+                               Margin="0,1,0,3" 
+                               TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+
+                <!-- Timeline Progress Bar -->
+                <Grid Margin="12,1,12,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="{Binding PositionText}" FontSize="8" FontFamily="Cascadia Mono, monospace" Foreground="{StaticResource LumenTextMuted}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+
+                    <!-- Seekbar -->
+                    <ProgressBar Grid.Column="1" 
+                                 Minimum="0" Maximum="100" 
+                                 Value="{Binding ProgressPercentage}" 
+                                 Height="3" 
+                                 Foreground="{StaticResource LumenAccentCoral}" 
+                                 Background="#22FFFFFF" 
+                                 BorderThickness="0" 
+                                 VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Column="2" Text="{Binding DurationText}" FontSize="8" FontFamily="Cascadia Mono, monospace" Foreground="{StaticResource LumenTextMuted}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                </Grid>
+            </StackPanel>
+
+            <!-- Row 2: Playback Control Buttons -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,2,0,0">
+                <!-- Previous Button -->
+                <Button Command="{Binding SkipPreviousCommand}" 
+                        Style="{StaticResource PlayerControlButtonStyle}" 
+                        ToolTip="Bài trước">
+                    <TextBlock Text="&#xE892;" FontFamily="{StaticResource LiveWidget.Font.Icons}" FontSize="12" Foreground="{StaticResource LumenTextSecondary}"/>
+                </Button>
+
+                <!-- Play/Pause Button -->
+                <Button Command="{Binding TogglePlayPauseCommand}" 
+                        Style="{StaticResource PlayerControlButtonStyle}" 
+                        Margin="12,0" 
+                        ToolTip="Phát / Tạm dừng">
+                    <Border Width="28" Height="28" CornerRadius="14" Background="{StaticResource LumenAccentCoral}" BorderBrush="#55FFFFFF" BorderThickness="1">
+                        <TextBlock FontFamily="{StaticResource LiveWidget.Font.Icons}" 
+                                   FontSize="12" 
+                                   Foreground="#FFFFFF" 
+                                   HorizontalAlignment="Center" 
+                                   VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="&#xE769;"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPlaying}" Value="False">
+                                            <Setter Property="Text" Value="&#xE768;"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+                </Button>
+
+                <!-- Next Button -->
+                <Button Command="{Binding SkipNextCommand}" 
+                        Style="{StaticResource PlayerControlButtonStyle}" 
+                        ToolTip="Bài tiếp theo">
+                    <TextBlock Text="&#xE893;" FontFamily="{StaticResource LiveWidget.Font.Icons}" FontSize="12" Foreground="{StaticResource LumenTextSecondary}"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </controls:LumenGlassPanel>
+</UserControl>

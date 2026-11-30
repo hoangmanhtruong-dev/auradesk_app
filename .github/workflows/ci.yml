@@ -1,0 +1,54 @@
+name: AuraDesk CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run check:i18n
+      - run: npm run build
+      - name: Verify dist does not duplicate public/library
+        run: |
+          if [ -d "dist/library" ]; then
+            echo "ERROR: dist/library should not be duplicated in Vite output!"
+            exit 1
+          fi
+
+  rust-windows:
+    name: Desktop Build Dependencies & Tests (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: omniwidget/global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run widgets:publish
+      - run: dotnet test OmniWidget.sln -c Release
+        working-directory: omniwidget
+      - run: cargo check --workspace --all-targets
+      - run: cargo test --workspace

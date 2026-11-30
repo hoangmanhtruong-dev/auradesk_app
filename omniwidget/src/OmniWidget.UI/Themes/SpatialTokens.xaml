@@ -1,0 +1,441 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ============================================================ -->
+    <!-- SPATIAL DESIGN TOKENS: TYPOGRAPHY                            -->
+    <!-- ============================================================ -->
+    <FontFamily x:Key="Spatial.Font.Display">Segoe UI Variable Display, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="Spatial.Font.Text">Segoe UI Variable Text, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="Spatial.Font.Icons">Segoe Fluent Icons, Segoe MDL2 Assets, Segoe UI Symbol</FontFamily>
+
+    <!-- Legacy / Island aliases -->
+    <FontFamily x:Key="Island.Font.Display">Segoe UI Variable Display, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="Island.Font.Text">Segoe UI Variable Text, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="Island.Font.Small">Segoe UI Variable Small, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="Island.Font.Icons">Segoe Fluent Icons, Segoe MDL2 Assets, Segoe UI Symbol</FontFamily>
+
+    <!-- ============================================================ -->
+    <!-- SPATIAL DESIGN TOKENS: OLED BLACK & TRANSLUCENT GLASS COLORS -->
+    <!-- ============================================================ -->
+    <!-- OLED Black Surfaces: #08080A, #0B0B0E, #121216 -->
+    <Color x:Key="Spatial.Color.OledBlack">#08080A</Color>
+    <Color x:Key="Spatial.Color.OledBlackElevated">#0B0B0E</Color>
+    <Color x:Key="Spatial.Color.OledBlackCard">#121216</Color>
+
+    <SolidColorBrush x:Key="Spatial.Surface.Oled" Color="#08080A"/>
+    <SolidColorBrush x:Key="Spatial.Surface.OledElevated" Color="#0B0B0E"/>
+    <SolidColorBrush x:Key="Spatial.Surface.OledCard" Color="#121216"/>
+
+    <!-- Translucent Glass Surfaces -->
+    <Color x:Key="Spatial.Color.GlassSurface">#E608080A</Color>
+    <Color x:Key="Spatial.Color.GlassCard">#CC121216</Color>
+    <Color x:Key="Spatial.Color.GlassElevated">#CC0B0B0E</Color>
+    <Color x:Key="Spatial.Color.GlassHighlight">#1AFFFFFF</Color>
+
+    <SolidColorBrush x:Key="Spatial.Surface.Glass" Color="#E608080A"/>
+    <SolidColorBrush x:Key="Spatial.Surface.GlassCard" Color="#CC121216"/>
+    <SolidColorBrush x:Key="Spatial.Surface.GlassElevated" Color="#CC0B0B0E"/>
+    <SolidColorBrush x:Key="Spatial.Surface.GlassHighlight" Color="#1AFFFFFF"/>
+
+    <!-- Borders: White 12% (#1FFFFFFF) and 7% (#12FFFFFF) -->
+    <SolidColorBrush x:Key="Spatial.Border.White12" Color="#1FFFFFFF"/>
+    <SolidColorBrush x:Key="Spatial.Border.White7" Color="#12FFFFFF"/>
+    <SolidColorBrush x:Key="Spatial.Border.Glass" Color="#1FFFFFFF"/>
+    <SolidColorBrush x:Key="Spatial.Border.Active" Color="#33FFFFFF"/>
+
+    <!-- Accents: Cyan, Blue, Lime, Orange, Red -->
+    <SolidColorBrush x:Key="Spatial.Accent.Cyan" Color="#00D2FF"/>
+    <SolidColorBrush x:Key="Spatial.Accent.CyanSoft" Color="#2600D2FF"/>
+
+    <SolidColorBrush x:Key="Spatial.Accent.Blue" Color="#0078D4"/>
+    <SolidColorBrush x:Key="Spatial.Accent.BlueSoft" Color="#260078D4"/>
+
+    <SolidColorBrush x:Key="Spatial.Accent.Lime" Color="#00E676"/>
+    <SolidColorBrush x:Key="Spatial.Accent.LimeSoft" Color="#2600E676"/>
+
+    <SolidColorBrush x:Key="Spatial.Accent.Orange" Color="#FF6D40"/>
+    <SolidColorBrush x:Key="Spatial.Accent.OrangeSoft" Color="#26FF6D40"/>
+
+    <SolidColorBrush x:Key="Spatial.Accent.Red" Color="#D32F2F"/>
+    <SolidColorBrush x:Key="Spatial.Accent.RedSoft" Color="#26D32F2F"/>
+
+    <!-- Text: Primary, Secondary, Muted -->
+    <SolidColorBrush x:Key="Spatial.Text.Primary" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Spatial.Text.Secondary" Color="#9EA6BC"/>
+    <SolidColorBrush x:Key="Spatial.Text.Muted" Color="#666E84"/>
+
+    <!-- Backward-compatible Island aliases -->
+    <Color x:Key="Island.Color.OledBase">#08080A</Color>
+    <Color x:Key="Island.Color.OledElevated">#0B0B0E</Color>
+    <Color x:Key="Island.Color.OledCard">#121216</Color>
+    <SolidColorBrush x:Key="Island.Surface.Oled" Color="#08080A"/>
+    <SolidColorBrush x:Key="Island.Surface.Base" Color="#08080A"/>
+    <SolidColorBrush x:Key="Island.Surface.Elevated" Color="#0B0B0E"/>
+    <SolidColorBrush x:Key="Island.Surface.Card" Color="#121216"/>
+    <SolidColorBrush x:Key="Island.Surface.Secondary" Color="#181A22"/>
+    <SolidColorBrush x:Key="Island.Surface.Glass" Color="#E608080A"/>
+    <SolidColorBrush x:Key="Island.Surface.GlassSubtle" Color="#B30B0B0E"/>
+    <SolidColorBrush x:Key="Island.Surface.GlassCard" Color="#CC121216"/>
+    <SolidColorBrush x:Key="Island.Surface.GlassHighlight" Color="#1AFFFFFF"/>
+    <SolidColorBrush x:Key="Island.Border.Glass" Color="#1FFFFFFF"/>
+    <SolidColorBrush x:Key="Island.Border.Subtle" Color="#12FFFFFF"/>
+    <SolidColorBrush x:Key="Island.Border.Active" Color="#33FFFFFF"/>
+    <SolidColorBrush x:Key="Island.Accent.Cyan" Color="#00D2FF"/>
+    <SolidColorBrush x:Key="Island.Accent.CyanSoft" Color="#2600D2FF"/>
+    <SolidColorBrush x:Key="Island.Accent.Blue" Color="#0078D4"/>
+    <SolidColorBrush x:Key="Island.Accent.BlueSoft" Color="#260078D4"/>
+    <SolidColorBrush x:Key="Island.Accent.Green" Color="#00E676"/>
+    <SolidColorBrush x:Key="Island.Accent.GreenSoft" Color="#2600E676"/>
+    <SolidColorBrush x:Key="Island.Accent.Lime" Color="#00E676"/>
+    <SolidColorBrush x:Key="Island.Accent.LimeSoft" Color="#2600E676"/>
+    <SolidColorBrush x:Key="Island.Accent.Orange" Color="#FF6D40"/>
+    <SolidColorBrush x:Key="Island.Accent.OrangeSoft" Color="#26FF6D40"/>
+    <SolidColorBrush x:Key="Island.Accent.Red" Color="#D32F2F"/>
+    <SolidColorBrush x:Key="Island.Accent.RedSoft" Color="#26D32F2F"/>
+    <SolidColorBrush x:Key="Island.Text.Primary" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Island.Text.Secondary" Color="#9EA6BC"/>
+    <SolidColorBrush x:Key="Island.Text.Muted" Color="#666E84"/>
+
+    <!-- ============================================================ -->
+    <!-- SPATIAL DESIGN TOKENS: DIMENSIONS IN DIPS                    -->
+    <!-- Compact: 180x36, Hover: 206x42, Expanded: 380x160, Split: 432x160 -->
+    <!-- ============================================================ -->
+    <sys:Double x:Key="Spatial.Width.Compact">180</sys:Double>
+    <sys:Double x:Key="Spatial.Height.Compact">36</sys:Double>
+
+    <sys:Double x:Key="Spatial.Width.Hover">206</sys:Double>
+    <sys:Double x:Key="Spatial.Height.Hover">42</sys:Double>
+
+    <sys:Double x:Key="Spatial.Width.Expanded">380</sys:Double>
+    <sys:Double x:Key="Spatial.Height.Expanded">160</sys:Double>
+
+    <sys:Double x:Key="Spatial.Width.Split">432</sys:Double>
+    <sys:Double x:Key="Spatial.Height.Split">160</sys:Double>
+
+    <!-- Legacy / Island dimension aliases -->
+    <sys:Double x:Key="Island.Width.Compact">180</sys:Double>
+    <sys:Double x:Key="Island.Height.Compact">36</sys:Double>
+    <sys:Double x:Key="Island.Width.Hover">206</sys:Double>
+    <sys:Double x:Key="Island.Height.Hover">42</sys:Double>
+    <sys:Double x:Key="Island.Width.Expanded">380</sys:Double>
+    <sys:Double x:Key="Island.Height.Expanded">160</sys:Double>
+    <sys:Double x:Key="Island.Width.Split">432</sys:Double>
+    <sys:Double x:Key="Island.Height.Split">160</sys:Double>
+
+    <!-- ============================================================ -->
+    <!-- BENTO GRID & LUMEN TOKENS: DIPs (80x80 Base, 12 DIPs Gap)    -->
+    <!-- ============================================================ -->
+    <sys:Double x:Key="Bento.Grid.BaseSize">80</sys:Double>
+    <sys:Double x:Key="Bento.Grid.Gap">12</sys:Double>
+    <sys:Double x:Key="Bento.Grid.Small">80</sys:Double>
+    <sys:Double x:Key="Bento.Grid.MediumWidth">172</sys:Double>
+    <sys:Double x:Key="Bento.Grid.MediumHeight">80</sys:Double>
+    <sys:Double x:Key="Bento.Grid.MediumSquare">172</sys:Double>
+    <sys:Double x:Key="Bento.Grid.WideBannerWidth">356</sys:Double>
+    <sys:Double x:Key="Bento.Grid.WideBannerHeight">80</sys:Double>
+    <sys:Double x:Key="Bento.Grid.LargeWidth">356</sys:Double>
+    <sys:Double x:Key="Bento.Grid.LargeHeight">172</sys:Double>
+
+    <!-- Bento Corner Radii (Large 24, Medium 16, Small 10, Squircle 14) -->
+    <CornerRadius x:Key="Bento.CornerRadius.Large">24</CornerRadius>
+    <CornerRadius x:Key="Bento.CornerRadius.Medium">16</CornerRadius>
+    <CornerRadius x:Key="Bento.CornerRadius.Small">10</CornerRadius>
+    <CornerRadius x:Key="Bento.CornerRadius.Squircle">14</CornerRadius>
+
+    <sys:Double x:Key="Bento.Radius.Large">24</sys:Double>
+    <sys:Double x:Key="Bento.Radius.Medium">16</sys:Double>
+    <sys:Double x:Key="Bento.Radius.Small">10</sys:Double>
+    <sys:Double x:Key="Bento.Radius.Squircle">14</sys:Double>
+
+    <!-- ============================================================ -->
+    <!-- SPATIAL DESIGN TOKENS: CORNER RADII                          -->
+    <!-- Pill: 18 / 21, Card: 28, Bubble/Squircle: 22                 -->
+    <!-- ============================================================ -->
+    <CornerRadius x:Key="Spatial.CornerRadius.Pill">18</CornerRadius>
+    <CornerRadius x:Key="Spatial.CornerRadius.PillCompact">18</CornerRadius>
+    <CornerRadius x:Key="Spatial.CornerRadius.PillHover">21</CornerRadius>
+    <CornerRadius x:Key="Spatial.CornerRadius.Card">28</CornerRadius>
+    <CornerRadius x:Key="Spatial.CornerRadius.Bubble">22</CornerRadius>
+    <CornerRadius x:Key="Spatial.CornerRadius.Squircle">22</CornerRadius>
+
+    <sys:Double x:Key="Spatial.Radius.Pill">18</sys:Double>
+    <sys:Double x:Key="Spatial.Radius.PillHover">21</sys:Double>
+    <sys:Double x:Key="Spatial.Radius.Card">28</sys:Double>
+    <sys:Double x:Key="Spatial.Radius.Bubble">22</sys:Double>
+    <sys:Double x:Key="Spatial.Radius.Squircle">22</sys:Double>
+
+    <!-- Backward-compatible Island aliases -->
+    <CornerRadius x:Key="Island.CornerRadius.Pill">18</CornerRadius>
+    <CornerRadius x:Key="Island.CornerRadius.HoverPill">21</CornerRadius>
+    <CornerRadius x:Key="Island.CornerRadius.Card">28</CornerRadius>
+    <CornerRadius x:Key="Island.CornerRadius.Squircle">22</CornerRadius>
+    <CornerRadius x:Key="Island.CornerRadius.Bubble">22</CornerRadius>
+    <sys:Double x:Key="Island.Radius.Pill">18</sys:Double>
+    <sys:Double x:Key="Island.Radius.HoverPill">21</sys:Double>
+    <sys:Double x:Key="Island.Radius.Card">28</sys:Double>
+    <sys:Double x:Key="Island.Radius.Squircle">22</sys:Double>
+    <sys:Double x:Key="Island.Radius.Bubble">22</sys:Double>
+
+    <!-- ============================================================ -->
+    <!-- SPATIAL DESIGN TOKENS: SPACING (4, 8, 12, 16, 20, 24)        -->
+    <!-- ============================================================ -->
+    <sys:Double x:Key="Spatial.Spacing.4">4</sys:Double>
+    <sys:Double x:Key="Spatial.Spacing.8">8</sys:Double>
+    <sys:Double x:Key="Spatial.Spacing.12">12</sys:Double>
+    <sys:Double x:Key="Spatial.Spacing.16">16</sys:Double>
+    <sys:Double x:Key="Spatial.Spacing.20">20</sys:Double>
+    <sys:Double x:Key="Spatial.Spacing.24">24</sys:Double>
+
+    <Thickness x:Key="Spatial.Thickness.4">4</Thickness>
+    <Thickness x:Key="Spatial.Thickness.8">8</Thickness>
+    <Thickness x:Key="Spatial.Thickness.12">12</Thickness>
+    <Thickness x:Key="Spatial.Thickness.16">16</Thickness>
+    <Thickness x:Key="Spatial.Thickness.20">20</Thickness>
+    <Thickness x:Key="Spatial.Thickness.24">24</Thickness>
+
+    <!-- Reusable padding presets -->
+    <Thickness x:Key="Spatial.Padding.Compact">12,6</Thickness>
+    <Thickness x:Key="Spatial.Padding.Hover">14,8</Thickness>
+    <Thickness x:Key="Spatial.Padding.Expanded">16,16</Thickness>
+
+    <!-- Backward-compatible Island padding/margin aliases -->
+    <Thickness x:Key="Island.Padding.Compact">12,6</Thickness>
+    <Thickness x:Key="Island.Padding.Hover">14,8</Thickness>
+    <Thickness x:Key="Island.Padding.Expanded">16,16</Thickness>
+    <Thickness x:Key="Island.Margin.Gap">8</Thickness>
+
+    <!-- ============================================================ -->
+    <!-- SPATIAL DESIGN TOKENS: DROP SHADOW EFFECTS                   -->
+    <!-- ============================================================ -->
+    <DropShadowEffect x:Key="Spatial.Shadow.Subtle"
+                      BlurRadius="16"
+                      ShadowDepth="3"
+                      Direction="270"
+                      Opacity="0.45"
+                      Color="#000000"/>
+
+    <DropShadowEffect x:Key="Spatial.Shadow.Medium"
+                      BlurRadius="24"
+                      ShadowDepth="4"
+                      Direction="270"
+                      Opacity="0.55"
+                      Color="#000000"/>
+
+    <DropShadowEffect x:Key="Spatial.Shadow.Deep"
+                      BlurRadius="32"
+                      ShadowDepth="6"
+                      Direction="270"
+                      Opacity="0.65"
+                      Color="#000000"/>
+
+    <!-- Backward-compatible Island shadow aliases -->
+    <DropShadowEffect x:Key="Island.Shadow.Subtle"
+                      BlurRadius="16"
+                      ShadowDepth="3"
+                      Direction="270"
+                      Opacity="0.45"
+                      Color="#000000"/>
+    <DropShadowEffect x:Key="Island.Shadow.Deep"
+                      BlurRadius="28"
+                      ShadowDepth="6"
+                      Direction="270"
+                      Opacity="0.65"
+                      Color="#000000"/>
+
+    <!-- ============================================================ -->
+    <!-- SPATIAL ANIMATION: EASING FUNCTIONS & REUSABLE DURATIONS     -->
+    <!-- BackEase for spring overshoot & QuarticEase for settle       -->
+    <!-- ============================================================ -->
+    <!-- Spring overshoot curve (e.g. cubic-bezier(0.34, 1.56, 0.64, 1)) -->
+    <BackEase x:Key="Spatial.Ease.Spring" Amplitude="0.56" EasingMode="EaseOut"/>
+    <BackEase x:Key="Spatial.Ease.SpringSubtle" Amplitude="0.34" EasingMode="EaseOut"/>
+
+    <!-- Quartic ease settle curve -->
+    <QuarticEase x:Key="Spatial.Ease.QuarticOut" EasingMode="EaseOut"/>
+    <QuarticEase x:Key="Spatial.Ease.QuarticInOut" EasingMode="EaseInOut"/>
+
+    <!-- Backward-compatible Island easing aliases -->
+    <BackEase x:Key="Island.Ease.Spring" Amplitude="0.56" EasingMode="EaseOut"/>
+    <BackEase x:Key="Island.Ease.BackOut" Amplitude="0.34" EasingMode="EaseOut"/>
+    <QuarticEase x:Key="Island.Ease.QuarticOut" EasingMode="EaseOut"/>
+
+    <!-- Reusable Duration resources -->
+    <Duration x:Key="Spatial.Duration.Instant">0:0:0.100</Duration>
+    <Duration x:Key="Spatial.Duration.Fast">0:0:0.200</Duration>
+    <Duration x:Key="Spatial.Duration.Normal">0:0:0.350</Duration>
+    <Duration x:Key="Spatial.Duration.Settle">0:0:0.500</Duration>
+    <Duration x:Key="Spatial.Duration.Expanded">0:0:0.600</Duration>
+
+    <!-- ============================================================ -->
+    <!-- SPATIAL TYPOGRAPHY STYLES (Primary, Secondary, Tabular)      -->
+    <!-- ============================================================ -->
+    <!-- Spatial.PrimaryText -->
+    <Style x:Key="Spatial.PrimaryText" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource Spatial.Font.Text}"/>
+        <Setter Property="Foreground" Value="{StaticResource Spatial.Text.Primary}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Spatial.SecondaryText -->
+    <Style x:Key="Spatial.SecondaryText" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource Spatial.Font.Text}"/>
+        <Setter Property="Foreground" Value="{StaticResource Spatial.Text.Secondary}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Spatial.MutedText -->
+    <Style x:Key="Spatial.MutedText" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource Spatial.Font.Text}"/>
+        <Setter Property="Foreground" Value="{StaticResource Spatial.Text.Muted}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Spatial.TabularText -->
+    <Style x:Key="Spatial.TabularText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Spatial.PrimaryText}">
+        <Setter Property="FontFamily" Value="{StaticResource Spatial.Font.Text}"/>
+        <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- Backward-compatible Island tabular styles -->
+    <Style x:Key="IslandTabularMetricsText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Spatial.TabularText}">
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <Style x:Key="IslandTabularTimerText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Spatial.TabularText}">
+        <Setter Property="FontFamily" Value="{StaticResource Spatial.Font.Display}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="14"/>
+    </Style>
+
+    <Style x:Key="IslandSecondaryTabularText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Spatial.TabularText}">
+        <Setter Property="Foreground" Value="{StaticResource Spatial.Text.Secondary}"/>
+        <Setter Property="FontSize" Value="11"/>
+    </Style>
+
+    <!-- ============================================================ -->
+    <!-- SPATIAL STYLES: SURFACE, BUTTON, ICON BUTTON, CHIP           -->
+    <!-- ============================================================ -->
+    <!-- Spatial.IslandSurface -->
+    <Style x:Key="Spatial.IslandSurface" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource Spatial.Surface.Glass}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Spatial.Border.White12}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource Spatial.CornerRadius.Pill}"/>
+        <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+
+    <Style x:Key="Spatial.IslandCardSurface" TargetType="{x:Type Border}" BasedOn="{StaticResource Spatial.IslandSurface}">
+        <Setter Property="CornerRadius" Value="{StaticResource Spatial.CornerRadius.Card}"/>
+    </Style>
+
+    <!-- Backward-compatible surface styles -->
+    <Style x:Key="IslandSurfaceBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource Spatial.IslandSurface}"/>
+    <Style x:Key="IslandCardSurfaceBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource Spatial.IslandCardSurface}"/>
+
+    <!-- Spatial.IslandButton -->
+    <Style x:Key="Spatial.IslandButton" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="{StaticResource Spatial.Surface.OledElevated}"/>
+        <Setter Property="Foreground" Value="{StaticResource Spatial.Text.Primary}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Spatial.Font.Text}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Padding" Value="10,4"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Spatial.Border.White12}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource Spatial.CornerRadius.Bubble}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Spatial.Surface.OledCard}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Spatial.Border.Active}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Spatial.Surface.Oled}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Backward-compatible button alias -->
+    <Style x:Key="IslandPillButton" TargetType="{x:Type Button}" BasedOn="{StaticResource Spatial.IslandButton}"/>
+
+    <!-- Spatial.IconButton -->
+    <Style x:Key="Spatial.IconButton" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource Spatial.Text.Secondary}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Spatial.Font.Icons}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{StaticResource Spatial.CornerRadius.Bubble}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Spatial.Surface.GlassHighlight}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Spatial.Text.Primary}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Spatial.Surface.OledElevated}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.35"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Backward-compatible icon button alias -->
+    <Style x:Key="IslandIconButton" TargetType="{x:Type Button}" BasedOn="{StaticResource Spatial.IconButton}"/>
+
+    <!-- Spatial.Chip -->
+    <Style x:Key="Spatial.Chip" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource Spatial.Surface.OledElevated}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Spatial.Border.White12}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource Spatial.CornerRadius.Bubble}"/>
+        <Setter Property="Padding" Value="7,3"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="Spatial.AccentChip" TargetType="{x:Type Border}" BasedOn="{StaticResource Spatial.Chip}">
+        <Setter Property="Background" Value="{StaticResource Spatial.Accent.BlueSoft}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Spatial.Accent.Blue}"/>
+    </Style>
+
+    <!-- Backward-compatible chip aliases -->
+    <Style x:Key="IslandChip" TargetType="{x:Type Border}" BasedOn="{StaticResource Spatial.Chip}"/>
+    <Style x:Key="IslandAccentChip" TargetType="{x:Type Border}" BasedOn="{StaticResource Spatial.AccentChip}"/>
+
+</ResourceDictionary>

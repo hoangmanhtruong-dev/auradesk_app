@@ -1,0 +1,28 @@
+# Build output
+/target/
+/dist/
+node_modules/
+
+# Runtime / debug logs
+*.log
+err.txt
+out.txt
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local launchers / shortcuts
+*.lnk
+
+# Tauri bundle output
+src-tauri/target/
+src-tauri/gen/
+/src-tauri/omniwidget/
+/omniwidget/**/bin/
+/omniwidget/**/obj/
+
+# Packaged MSIX for upload
+/artifacts/

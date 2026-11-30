@@ -1,0 +1,224 @@
+<UserControl x:Class="OmniWidget.Packs.Base.Views.StandByClockXLWidgetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" 
+             d:DesignHeight="172" d:DesignWidth="356"
+             Width="356" Height="172">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/StandByWidgetTokens.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Restrained Flat 60-Second Progress Rail Style (Zero-impact, no animations) -->
+            <Style x:Key="StandByProgressRailStyle" TargetType="ProgressBar">
+                <Setter Property="Height" Value="3"/>
+                <Setter Property="Background" Value="#18181C"/>
+                <Setter Property="Foreground" Value="#FF6B00"/>
+                <Setter Property="BorderBrush" Value="#24242A"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ProgressBar">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="1.5"
+                                    SnapsToDevicePixels="True">
+                                <Grid x:Name="PART_Track">
+                                    <Border x:Name="PART_Indicator"
+                                            Background="{TemplateBinding Foreground}"
+                                            CornerRadius="1"
+                                            HorizontalAlignment="Left"
+                                            SnapsToDevicePixels="True"/>
+                                </Grid>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- AM/PM Visibility Style based on 12/24H format -->
+            <Style x:Key="AmPmTagStyle" TargetType="TextBlock">
+                <Setter Property="Visibility" Value="Visible"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Is24HourFormat}" Value="True">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Outer Bezel Chassis: Opaque OLED #050507 to #0D0D10, 26 DIP squircle, 1 DIP #1AFFFFFF machined border -->
+    <Border x:Name="ChassisBorder"
+            Width="356" Height="172"
+            CornerRadius="26"
+            BorderThickness="1"
+            BorderBrush="{StaticResource StandBy.Border.Machine}"
+            Background="{StaticResource StandBy.ChassisGradient}"
+            SnapsToDevicePixels="True">
+
+        <!-- Inner Top Highlight: #14FFFFFF hairline top border (no blur, zero effect overhead) -->
+        <Border CornerRadius="25"
+                BorderThickness="1,1,1,0"
+                BorderBrush="{StaticResource StandBy.Border.TopHighlight}"
+                Padding="16,10,16,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- Row 0: Micro Header (Live LED + STANDBY • LIVE, 24H/12H Keycap) -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Row 1: Primary Time Hero & Vietnamese Date Section -->
+                    <RowDefinition Height="*"/>
+                    <!-- Row 2: Restrained 60-Second Progress Rail & Telemetry -->
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Row 0: Micro Header -->
+                <DockPanel Grid.Row="0" LastChildFill="False">
+                    <!-- Left: Green Ready LED + STANDBY • LIVE stamp -->
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <Border Width="6" Height="6"
+                                CornerRadius="3"
+                                Background="{StaticResource StandBy.Accent.Green}"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Text="STANDBY • LIVE"
+                                   FontFamily="{StaticResource StandBy.Font.Mono}"
+                                   FontSize="9"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource StandBy.Text.Tertiary}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Right: Tactile 24H/12H Keycap Button -->
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                        <Button Command="{Binding ToggleTimeFormatCommand}"
+                                Content="{Binding TimeFormatLabel}"
+                                ToolTip="Chuyển định dạng 24H / 12H"
+                                Style="{StaticResource StandByKeycapButtonStyle}"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Row 1: Primary Time Hero & Vietnamese Day/Date -->
+                <Grid Grid.Row="1" Margin="0,4,0,2">
+                    <Grid.ColumnDefinitions>
+                        <!-- Left/Center: Huge Time Digits & Orange Seconds Technical Stamp -->
+                        <ColumnDefinition Width="*"/>
+                        <!-- Right: Vietnamese Day of Week & Date -->
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Huge Tabular HH:mm & Recessed Seconds Stamp -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding TimeHoursMinutes}"
+                                   FontSize="66"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource StandBy.Text.Primary}"
+                                   FontFamily="{StaticResource StandBy.Font.Display}"
+                                   VerticalAlignment="Center"
+                                   SnapsToDevicePixels="True"/>
+
+                        <!-- Recessed Technical Stamp for Seconds -->
+                        <StackPanel VerticalAlignment="Bottom" Margin="8,0,0,12">
+                            <!-- Optional AM/PM Tag -->
+                            <TextBlock Text="{Binding AmPmDesignator}"
+                                       Style="{StaticResource AmPmTagStyle}"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource StandBy.Text.Secondary}"
+                                       FontFamily="{StaticResource StandBy.Font.Mono}"
+                                       Margin="2,0,0,2"/>
+
+                            <!-- Orange Seconds Recessed Stamp -->
+                            <Border x:Name="SecondsStampBorder"
+                                    Background="{StaticResource StandBy.Surface.Stamp}"
+                                    BorderBrush="{StaticResource StandBy.Border.Stamp}"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    Padding="5,2"
+                                    SnapsToDevicePixels="True">
+                                <TextBlock Text="{Binding TimeSeconds}"
+                                           FontSize="13"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource StandBy.Accent.Orange}"
+                                           FontFamily="{StaticResource StandBy.Font.Mono}"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Right: Vietnamese Day & Date Block -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,0,0,0">
+                        <TextBlock Text="{Binding DayOfWeek}"
+                                   FontFamily="{StaticResource StandBy.Font.Text}"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource StandBy.Text.Primary}"
+                                   HorizontalAlignment="Right"/>
+
+                        <TextBlock Text="{Binding FormattedDate}"
+                                   FontFamily="{StaticResource StandBy.Font.Text}"
+                                   FontSize="12"
+                                   FontWeight="Medium"
+                                   Foreground="{StaticResource StandBy.Text.Secondary}"
+                                   HorizontalAlignment="Right"
+                                   Margin="0,3,0,0"/>
+
+                        <!-- Tech Spec Capsule -->
+                        <Border Background="{StaticResource StandBy.Surface.Keycap}"
+                                BorderBrush="{StaticResource StandBy.Border.Keycap}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="6,2"
+                                Margin="0,8,0,0"
+                                HorizontalAlignment="Right">
+                            <TextBlock Text="VIETNAM • STANDBY"
+                                       FontFamily="{StaticResource StandBy.Font.Mono}"
+                                       FontSize="8.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource StandBy.Text.Tertiary}"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Row 2: Restrained 60-Second Progress Rail -->
+                <Grid Grid.Row="2" Margin="0,2,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Restrained 60-Second Thin Progress Rail -->
+                    <ProgressBar Grid.Row="0"
+                                 Value="{Binding SecondsProgress}"
+                                 Minimum="0"
+                                 Maximum="60"
+                                 Style="{StaticResource StandByProgressRailStyle}"/>
+
+                    <!-- Micro Telemetry Rail Labels (00s, 30s, 60s) -->
+                    <DockPanel Grid.Row="1" LastChildFill="False" Margin="0,3,0,0">
+                        <TextBlock DockPanel.Dock="Left"
+                                   Text="00s"
+                                   FontFamily="{StaticResource StandBy.Font.Mono}"
+                                   FontSize="7.5"
+                                   Foreground="{StaticResource StandBy.Text.Dim}"/>
+                        <TextBlock DockPanel.Dock="Right"
+                                   Text="60s"
+                                   FontFamily="{StaticResource StandBy.Font.Mono}"
+                                   FontSize="7.5"
+                                   Foreground="{StaticResource StandBy.Text.Dim}"/>
+                        <TextBlock Text="30s"
+                                   FontFamily="{StaticResource StandBy.Font.Mono}"
+                                   FontSize="7.5"
+                                   Foreground="{StaticResource StandBy.Text.Dim}"
+                                   HorizontalAlignment="Center"/>
+                    </DockPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

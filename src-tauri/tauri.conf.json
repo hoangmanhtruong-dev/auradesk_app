@@ -1,0 +1,71 @@
+{
+  "productName": "AuraDesk",
+  "version": "1.4.0",
+  "identifier": "com.auradesk.app",
+  "build": {
+    "beforeDevCommand": "npm run widgets:publish && npm run dev",
+    "beforeBuildCommand": "npm run widgets:publish && npm run build",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "AuraDesk",
+        "url": "index.html",
+        "width": 1200,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false,
+        "visible": false,
+        "focus": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost https://asset.localhost https: data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": [
+            "$HOME/.auradesk/**",
+            "$LOCALDATA/AuraDesk/Cache/**"
+          ],
+          "deny": [
+            "**/desktop.ini",
+            "**/.env",
+            "**/.env.*",
+            "**/*.key",
+            "**/*.pem",
+            "**/license_cache.*",
+            "**/r2.json",
+            "**/backup_state*.json",
+            "**/undo_state.json",
+            "**/user_presets.json",
+            "**/smart_context_config.json",
+            "**/weather_config.json",
+            "**/widgets_config.json",
+            "**/.ssh/**",
+            "**/.aws/**",
+            "**/.git/**"
+          ]
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "msi",
+    "resources": [
+      "../public/library/**/*",
+      "omniwidget/**/*"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/aura-win32",
+    "crates/aura-flipclock-scr",
+    "src-tauri",
+]
+
+# windows-core 0.52.0 builds a slice from a null pointer in HRESULT::message() when
+# FormatMessageW finds no text (e.g. StoreContext errors outside MSIX). Patched copy in vendor/.
+[patch.crates-io]
+windows-core = { path = "vendor/windows-core-0.52.0" }

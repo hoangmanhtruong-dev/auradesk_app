@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>OmniWidget.App</RootNamespace>
+    <AssemblyName>OmniWidget.App</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OmniWidget.Core\OmniWidget.Core.csproj" />
+    <ProjectReference Include="..\OmniWidget.UI\OmniWidget.UI.csproj" />
+    <ProjectReference Include="..\OmniWidget.Store\OmniWidget.Store.csproj" />
+    <ProjectReference Include="..\OmniWidget.Packs\OmniWidget.Packs.csproj" />
+    <ProjectReference Include="..\OmniWidget.WidgetBoard\OmniWidget.WidgetBoard.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.1" />
+  </ItemGroup>
+
+</Project>

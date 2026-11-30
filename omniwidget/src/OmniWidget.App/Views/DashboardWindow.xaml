@@ -1,0 +1,1715 @@
+<Window x:Class="OmniWidget.App.Views.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:converters="clr-namespace:OmniWidget.App.Converters"
+        xmlns:vm="clr-namespace:OmniWidget.App.ViewModels"
+        xmlns:themes="clr-namespace:OmniWidget.UI.Themes;assembly=OmniWidget.UI"
+        mc:Ignorable="d"
+        Title="OmniWidget - Hardware Console (StandBy OS)" 
+        Height="740" Width="1120"
+        MinHeight="660" MinWidth="960"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Hardware.Canvas}"
+        Foreground="{StaticResource Hardware.Text.Primary}"
+        FontFamily="Segoe UI Variable Text, Segoe UI, sans-serif">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/HardwareStandByTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Value Converters -->
+            <converters:EqualityToVisibilityConverter x:Key="EqualityToVisibilityConverter"/>
+            <converters:EqualityToBrushConverter x:Key="EqualityToBrushConverter"/>
+            <converters:EqualityToCustomBrushConverter x:Key="EqualityToCustomBrushConverter"/>
+            <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+            <converters:BooleanToBrushConverter x:Key="BooleanToBrushConverter"/>
+            <converters:BooleanToStringConverter x:Key="BooleanToStringConverter"/>
+            <converters:GreaterThanZeroToVisibilityConverter x:Key="GreaterThanZeroToVisibilityConverter"/>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+            <!-- Shared Hardware Card Style for Tabs 2-5 -->
+            <Style x:Key="BentoCardStyle" TargetType="Border" BasedOn="{StaticResource HardwarePackCardStyle}">
+                <Setter Property="CornerRadius" Value="{StaticResource Hardware.CornerRadius.Card}"/>
+                <Setter Property="Padding" Value="20"/>
+            </Style>
+
+            <!-- Semantic Widget Preview Glyph Selector DataTemplate -->
+            <DataTemplate x:Key="WidgetSemanticPreviewTemplate">
+                <Border Width="32" Height="32" CornerRadius="8" 
+                        Background="{StaticResource Hardware.Surface.Cavity}" 
+                        BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                        BorderThickness="1" 
+                        VerticalAlignment="Center">
+                    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <!-- Clock -->
+                        <TextBlock x:Name="glyphClock" Text="&#xE823;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Green}" Visibility="Collapsed"/>
+                        <!-- StandBy Clock XL -->
+                        <TextBlock x:Name="glyphStandByClock" Text="&#xE823;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Orange}" Visibility="Collapsed"/>
+                        <!-- StandBy Calendar -->
+                        <TextBlock x:Name="glyphStandByCalendar" Text="&#xE787;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Orange}" Visibility="Collapsed"/>
+                        <!-- World Clock Trio -->
+                        <TextBlock x:Name="glyphWorldClock" Text="&#xE774;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Orange}" Visibility="Collapsed"/>
+                        <!-- System Monitor StandBy -->
+                        <TextBlock x:Name="glyphSysmonStandBy" Text="&#xE9D9;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Green}" Visibility="Collapsed"/>
+                        <!-- Weather -->
+                        <TextBlock x:Name="glyphWeather" Text="&#xE9C1;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Blue}" Visibility="Collapsed"/>
+                        <!-- Notes -->
+                        <TextBlock x:Name="glyphNotes" Text="&#xE70F;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Orange}" Visibility="Collapsed"/>
+                        <!-- Lunar Calendar -->
+                        <TextBlock x:Name="glyphLunar" Text="&#xE787;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Green}" Visibility="Collapsed"/>
+                        <!-- Deadline -->
+                        <TextBlock x:Name="glyphDeadline" Text="&#xE916;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Orange}" Visibility="Collapsed"/>
+                        <!-- Schedule -->
+                        <TextBlock x:Name="glyphSchedule" Text="&#xE7BE;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Blue}" Visibility="Collapsed"/>
+                        <!-- Pomodoro -->
+                        <TextBlock x:Name="glyphPomodoro" Text="&#xE916;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Red}" Visibility="Collapsed"/>
+                        <!-- Todo -->
+                        <TextBlock x:Name="glyphTodo" Text="&#xE762;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Blue}" Visibility="Collapsed"/>
+                        <!-- Calendar -->
+                        <TextBlock x:Name="glyphCalendar" Text="&#xE787;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Text.Primary}" Visibility="Collapsed"/>
+                        <!-- Sysmon -->
+                        <TextBlock x:Name="glyphSysmon" Text="&#xE9D9;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Blue}" Visibility="Collapsed"/>
+                        <!-- Audio -->
+                        <TextBlock x:Name="glyphAudio" Text="&#xE767;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Orange}" Visibility="Collapsed"/>
+                        <!-- Flip Clock -->
+                        <TextBlock x:Name="glyphFlipClock" Text="&#xE774;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Orange}" Visibility="Collapsed"/>
+                        <!-- Polaroid -->
+                        <TextBlock x:Name="glyphPolaroid" Text="&#xEB9F;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Text.Muted}" Visibility="Collapsed"/>
+                        <!-- Bonsai -->
+                        <TextBlock x:Name="glyphBonsai" Text="&#xEC0A;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Green}" Visibility="Collapsed"/>
+                        <!-- Ticker -->
+                        <TextBlock x:Name="glyphTicker" Text="&#xE9D2;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Green}" Visibility="Collapsed"/>
+                        <!-- Currency -->
+                        <TextBlock x:Name="glyphCurrency" Text="&#xE825;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Orange}" Visibility="Collapsed"/>
+                        <!-- App Dock Launcher -->
+                        <TextBlock x:Name="glyphAppDock" Text="&#xE7AC;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Green}" Visibility="Collapsed"/>
+                        <!-- Control Center -->
+                        <TextBlock x:Name="glyphControlCenter" Text="&#xE767;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Orange}" Visibility="Collapsed"/>
+                        <!-- Music Coverflow -->
+                        <TextBlock x:Name="glyphMusic" Text="&#xE8D6;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="15" Foreground="{StaticResource Hardware.Accent.Green}" Visibility="Collapsed"/>
+                        <!-- Default fallback -->
+                        <TextBlock x:Name="glyphDefault" Text="&#xE71D;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                   FontSize="14" Foreground="{StaticResource Hardware.Text.Dim}"/>
+                    </Grid>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.base.clock">
+                        <Setter TargetName="glyphClock" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.base.standbyclockxl">
+                        <Setter TargetName="glyphStandByClock" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.base.standbycalendar">
+                        <Setter TargetName="glyphStandByCalendar" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.base.worldclocktrio">
+                        <Setter TargetName="glyphWorldClock" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.base.systemmonitor">
+                        <Setter TargetName="glyphSysmonStandBy" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.base.weather">
+                        <Setter TargetName="glyphWeather" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.base.notes">
+                        <Setter TargetName="glyphNotes" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.studylocal.lunarcalendar">
+                        <Setter TargetName="glyphLunar" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.studylocal.deadline">
+                        <Setter TargetName="glyphDeadline" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.studylocal.schedule">
+                        <Setter TargetName="glyphSchedule" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.prod.pomodoro">
+                        <Setter TargetName="glyphPomodoro" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.prod.todo">
+                        <Setter TargetName="glyphTodo" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.prod.calendar">
+                        <Setter TargetName="glyphCalendar" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.pcmaster.sysmon">
+                        <Setter TargetName="glyphSysmon" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.pcmaster.audio">
+                        <Setter TargetName="glyphAudio" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.cozy.flipclock">
+                        <Setter TargetName="glyphFlipClock" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.cozy.polaroid">
+                        <Setter TargetName="glyphPolaroid" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.cozy.bonsai">
+                        <Setter TargetName="glyphBonsai" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.fin.ticker">
+                        <Setter TargetName="glyphTicker" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.fin.currency">
+                        <Setter TargetName="glyphCurrency" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.productivity.appdock">
+                        <Setter TargetName="glyphAppDock" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.pcmaster.controlcenter">
+                        <Setter TargetName="glyphControlCenter" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding WidgetId}" Value="omniwidget.pcmaster.music">
+                        <Setter TargetName="glyphMusic" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="glyphDefault" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- Strict 68-DIP Slim Hardware Dock -->
+            <ColumnDefinition Width="68"/>
+            <!-- Main Hardware Console Workspace -->
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ============================================================ -->
+        <!-- 68-DIP SLIM HARDWARE DOCK (NAVIGATION RAIL)                  -->
+        <!-- Aluminum Panel #111114, Outer Border #14FFFFFF               -->
+        <!-- ============================================================ -->
+        <Border Grid.Column="0" 
+                Background="{StaticResource Hardware.Surface.Panel}" 
+                BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                BorderThickness="0,0,1,0" 
+                Padding="0,16,0,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- Brand Hardware Emblem -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 5 Nav Destinations -->
+                    <RowDefinition Height="*"/>
+                    <!-- Hardware Spec Stamp -->
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Brand Hardware Emblem -->
+                <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,20">
+                    <Border Width="40" Height="40" CornerRadius="12" 
+                            Background="{StaticResource Hardware.Surface.PanelElevated}" 
+                            BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                            BorderThickness="1"
+                            ToolTip="OmniWidget Hardware Console - Windows 11">
+                        <TextBlock Text="✦" Foreground="{StaticResource Hardware.Accent.Orange}" 
+                                   FontSize="17" FontWeight="Bold" 
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- 5 Navigation Destinations with Tactile Detent -->
+                <StackPanel Grid.Row="1" HorizontalAlignment="Center">
+                    <!-- Tab 1: Khám Phá Gói Widget (ExplorePacks) -->
+                    <Button Style="{StaticResource HardwareNavRailButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            Tag="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=ExplorePacks}"
+                            Background="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='ExplorePacks#16161A#00000000'}"
+                            ToolTip="Khám Phá Gói Widget (Explore Packs)">
+                        <Button.CommandParameter>
+                            <vm:DashboardTab>ExplorePacks</vm:DashboardTab>
+                        </Button.CommandParameter>
+                        <StackPanel>
+                            <TextBlock Text="&#xE71D;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                       FontSize="17" HorizontalAlignment="Center" 
+                                       Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='ExplorePacks#FF6B00#8E8E93'}"/>
+                            <TextBlock Text="Gói Tiện Ích" FontSize="9" FontWeight="SemiBold" Margin="0,3,0,0" HorizontalAlignment="Center"
+                                       Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='ExplorePacks#F4F4F6#8E8E93'}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Tab 2: Widget Đang Bật (ActiveWidgets) -->
+                    <Button Style="{StaticResource HardwareNavRailButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            Tag="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=ActiveWidgets}"
+                            Background="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='ActiveWidgets#16161A#00000000'}"
+                            ToolTip="Widget Đang Bật trên Desktop (Active Widgets)">
+                        <Button.CommandParameter>
+                            <vm:DashboardTab>ActiveWidgets</vm:DashboardTab>
+                        </Button.CommandParameter>
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                           FontSize="17" HorizontalAlignment="Center"
+                                           Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='ActiveWidgets#FF6B00#8E8E93'}"/>
+                                <TextBlock Text="Đang Bật" FontSize="9" FontWeight="SemiBold" Margin="0,3,0,0" HorizontalAlignment="Center"
+                                           Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='ActiveWidgets#F4F4F6#8E8E93'}"/>
+                            </StackPanel>
+
+                            <!-- 6-DIP Live LED Indicator when widgets are active -->
+                            <Ellipse Width="6" Height="6" Fill="{StaticResource Hardware.Accent.Green}" 
+                                     HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,2,0"
+                                     Visibility="{Binding ActiveWidgetsCount, Converter={StaticResource GreaterThanZeroToVisibilityConverter}}"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- Tab 3: Quản Lý Dữ Liệu Lịch & Deadline (DataEditor) -->
+                    <Button Style="{StaticResource HardwareNavRailButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            Tag="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=DataEditor}"
+                            Background="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='DataEditor#16161A#00000000'}"
+                            ToolTip="Quản Lý Dữ Liệu Lịch &amp; Deadline (Data Editor)">
+                        <Button.CommandParameter>
+                            <vm:DashboardTab>DataEditor</vm:DashboardTab>
+                        </Button.CommandParameter>
+                        <StackPanel>
+                            <TextBlock Text="&#xE70F;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                       FontSize="17" HorizontalAlignment="Center"
+                                       Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='DataEditor#FF6B00#8E8E93'}"/>
+                            <TextBlock Text="Dữ Liệu" FontSize="9" FontWeight="SemiBold" Margin="0,3,0,0" HorizontalAlignment="Center"
+                                       Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='DataEditor#F4F4F6#8E8E93'}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Tab 4: 1-Click Desktop Makeover (Makeover) -->
+                    <Button Style="{StaticResource HardwareNavRailButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            Tag="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=Makeover}"
+                            Background="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='Makeover#16161A#00000000'}"
+                            ToolTip="1-Click Desktop Makeover (Layout Biến Hóa)">
+                        <Button.CommandParameter>
+                            <vm:DashboardTab>Makeover</vm:DashboardTab>
+                        </Button.CommandParameter>
+                        <StackPanel>
+                            <TextBlock Text="&#xE790;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                       FontSize="17" HorizontalAlignment="Center"
+                                       Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='Makeover#FF6B00#8E8E93'}"/>
+                            <TextBlock Text="Makeover" FontSize="9" FontWeight="SemiBold" Margin="0,3,0,0" HorizontalAlignment="Center"
+                                       Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='Makeover#F4F4F6#8E8E93'}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Tab 5: Cài Đặt Hệ Thống (Settings) -->
+                    <Button Style="{StaticResource HardwareNavRailButtonStyle}"
+                            Command="{Binding NavigateCommand}"
+                            Tag="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=Settings}"
+                            Background="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='Settings#16161A#00000000'}"
+                            ToolTip="Cài Đặt Hệ Thống &amp; Khởi Động (Settings)">
+                        <Button.CommandParameter>
+                            <vm:DashboardTab>Settings</vm:DashboardTab>
+                        </Button.CommandParameter>
+                        <StackPanel>
+                            <TextBlock Text="&#xE713;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                       FontSize="17" HorizontalAlignment="Center"
+                                       Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='Settings#FF6B00#8E8E93'}"/>
+                            <TextBlock Text="Cài Đặt" FontSize="9" FontWeight="SemiBold" Margin="0,3,0,0" HorizontalAlignment="Center"
+                                       Foreground="{Binding CurrentTab, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='Settings#F4F4F6#8E8E93'}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Bottom Hardware Spec Stamp -->
+                <StackPanel Grid.Row="2" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Border Background="{StaticResource Hardware.Surface.Cavity}" 
+                            BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                            BorderThickness="1" CornerRadius="4" Padding="5,2" 
+                            ToolTip="Windows 11 Native Architecture - 0% Fullscreen CPU">
+                        <TextBlock Text="W11" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Muted}" HorizontalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ============================================================ -->
+        <!-- MAIN HARDWARE CONSOLE WORKSPACE (CỘT PHẢI)                   -->
+        <!-- ============================================================ -->
+        <Grid Grid.Column="1" Background="{StaticResource Hardware.Canvas}">
+            <Grid.RowDefinitions>
+                <!-- Row 0: Top Telemetry Bar with Centered Matte Dynamic Island HUD -->
+                <RowDefinition Height="Auto"/>
+                <!-- Row 1: Active Workspace Content -->
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ============================================================ -->
+            <!-- TOP TELEMETRY BAR & CENTERED DYNAMIC ISLAND HUD              -->
+            <!-- ============================================================ -->
+            <Border Grid.Row="0" 
+                    Background="{StaticResource Hardware.Surface.Panel}" 
+                    BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                    BorderThickness="0,0,0,1" 
+                    Padding="20,8,20,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <!-- Left: Hardware Identity & Spec -->
+                        <ColumnDefinition Width="200"/>
+                        <!-- Center: Matte Dynamic Island HUD -->
+                        <ColumnDefinition Width="*"/>
+                        <!-- Right: Tactile Segmented Rocker for Themes -->
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Hardware Identity -->
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="OMNIWIDGET" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Hardware.Accent.Orange}"/>
+                            <TextBlock Text=" • WIN11" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Muted}"/>
+                        </StackPanel>
+                        <TextBlock Text="Hardware Console" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}" Margin="0,1,0,0"/>
+                    </StackPanel>
+
+                    <!-- Center: Matte Dynamic Island HUD -->
+                    <Border Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Background="{StaticResource Hardware.Surface.Cavity}" 
+                            BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                            BorderThickness="1" 
+                            CornerRadius="18" Padding="10,3">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <!-- 1. iOS StandBy Clock (20:16 tabular sample) -->
+                            <TextBlock Text="20:16" 
+                                       FontFamily="{StaticResource Hardware.Font.Mono}" 
+                                       FontSize="12.5" FontWeight="Bold" 
+                                       Foreground="{StaticResource Hardware.Text.Primary}" 
+                                       VerticalAlignment="Center" Margin="2,0,8,0"
+                                       ToolTip="Hệ Thống Thời Gian Thực (Hardware StandBy Clock)"/>
+
+                            <!-- 2. Static Tactile Waveform Glyph (DSP Audio Bus) -->
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0" ToolTip="DSP Audio Bus Waveform">
+                                <Border Width="2" Height="6" Background="{StaticResource Hardware.Accent.Orange}" CornerRadius="1" Margin="1,0"/>
+                                <Border Width="2" Height="12" Background="{StaticResource Hardware.Accent.Orange}" CornerRadius="1" Margin="1,0"/>
+                                <Border Width="2" Height="18" Background="{StaticResource Hardware.Accent.Orange}" CornerRadius="1" Margin="1,0"/>
+                                <Border Width="2" Height="10" Background="{StaticResource Hardware.Accent.Orange}" CornerRadius="1" Margin="1,0"/>
+                                <Border Width="2" Height="15" Background="{StaticResource Hardware.Text.Muted}" CornerRadius="1" Margin="1,0"/>
+                                <Border Width="2" Height="8" Background="{StaticResource Hardware.Text.Muted}" CornerRadius="1" Margin="1,0"/>
+                                <Border Width="2" Height="4" Background="{StaticResource Hardware.Text.Muted}" CornerRadius="1" Margin="1,0"/>
+                            </StackPanel>
+
+                            <!-- Subtle Divider -->
+                            <Border Width="1" Height="16" Background="{StaticResource Hardware.Border.Outer}" Margin="2,0,8,0"/>
+
+                            <!-- 3. Active Widgets Telemetry Pill -->
+                            <Button Style="{StaticResource HardwareTelemetryPillButtonStyle}"
+                                    Command="{Binding OpenActiveWidgetsTabCommand}"
+                                    ToolTip="Nhấp để chuyển nhanh đến trang Quản lý Widget đang bật">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse Width="6" Height="6" Margin="0,0,6,0" VerticalAlignment="Center">
+                                        <Ellipse.Style>
+                                            <Style TargetType="Ellipse">
+                                                <Setter Property="Fill" Value="{StaticResource Hardware.Accent.Green}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ActiveWidgetsCount}" Value="0">
+                                                        <Setter Property="Fill" Value="{StaticResource Hardware.Text.Dim}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Ellipse.Style>
+                                    </Ellipse>
+                                    <TextBlock Text="{Binding ActiveWidgetsCount, StringFormat='{}{0} ĐANG BẬT'}" 
+                                               FontFamily="{StaticResource Hardware.Font.Mono}"
+                                               FontSize="10.5" FontWeight="SemiBold" 
+                                               Foreground="{StaticResource Hardware.Text.Primary}" VerticalAlignment="Center"/>
+                                    <TextBlock Text=" ›" FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" VerticalAlignment="Center" Margin="3,0,0,0"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Subtle Divider -->
+                            <Border Width="1" Height="16" Background="{StaticResource Hardware.Border.Outer}" Margin="6,0"/>
+
+                            <!-- 4. Zero-Impact Gaming Status Pill -->
+                            <Border Padding="8,4" ToolTip="{Binding GamingModeStatusText}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse Width="6" Height="6" Margin="0,0,6,0" VerticalAlignment="Center">
+                                        <Ellipse.Style>
+                                            <Style TargetType="Ellipse">
+                                                <Setter Property="Fill" Value="{StaticResource Hardware.Accent.Blue}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsGamingModeActive}" Value="True">
+                                                        <Setter Property="Fill" Value="{StaticResource Hardware.Accent.Green}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Ellipse.Style>
+                                    </Ellipse>
+                                    <TextBlock FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10.5" VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="0.0% CPU GAMING READY"/>
+                                                <Setter Property="Foreground" Value="{StaticResource Hardware.Text.Muted}"/>
+                                                <Setter Property="FontWeight" Value="Normal"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsGamingModeActive}" Value="True">
+                                                        <Setter Property="Text" Value="0.0% CPU (Fullscreen)"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource Hardware.Accent.Green}"/>
+                                                        <Setter Property="FontWeight" Value="Bold"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Subtle Divider -->
+                            <Border Width="1" Height="16" Background="{StaticResource Hardware.Border.Outer}" Margin="6,0"/>
+
+                            <!-- 5. Ghost Mode Pill & Shortcut -->
+                            <Button Style="{StaticResource HardwareTelemetryPillButtonStyle}"
+                                    Command="{Binding ToggleAllGhostModeCommand}"
+                                    ToolTip="Bật/Tắt chế độ xuyên thấu chuột Ghost Mode cho tất cả widget (Ctrl+Alt+W)">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE890;" FontFamily="{StaticResource Hardware.Font.Icons}" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="GHOST" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Text.Primary}" VerticalAlignment="Center"/>
+                                    <Border Background="{StaticResource Hardware.Surface.PanelElevated}" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" CornerRadius="4" Padding="5,1" Margin="6,0,0,0">
+                                        <TextBlock Text="Ctrl+Alt+W" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" FontWeight="Bold" Foreground="{StaticResource Hardware.Accent.Orange}"/>
+                                    </Border>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Right: Quick Theme Tactile Rocker Switcher -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="THEME:" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Dim}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+
+                        <Border Background="{StaticResource Hardware.Surface.Cavity}" 
+                                BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                                BorderThickness="1" 
+                                CornerRadius="8" Padding="2">
+                            <StackPanel Orientation="Horizontal">
+                                <!-- Fluent Modern -->
+                                <Button Style="{StaticResource HardwareThemeRockerButtonStyle}" Margin="0,0,2,0"
+                                        Command="{Binding ChangeThemeCommand}"
+                                        Background="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='FluentModern#16161A#00000000'}"
+                                        BorderBrush="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='FluentModern#2EFFFFFF#00000000'}"
+                                        Foreground="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='FluentModern#F4F4F6#8E8E93'}">
+                                    <Button.CommandParameter>
+                                        <themes:ThemeType>FluentModern</themes:ThemeType>
+                                    </Button.CommandParameter>
+                                    <TextBlock Text="✦ Fluent" FontSize="10"/>
+                                </Button>
+
+                                <!-- Minimalist Mono -->
+                                <Button Style="{StaticResource HardwareThemeRockerButtonStyle}" Margin="0,0,2,0"
+                                        Command="{Binding ChangeThemeCommand}"
+                                        Background="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='MinimalistMono#16161A#00000000'}"
+                                        BorderBrush="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='MinimalistMono#2EFFFFFF#00000000'}"
+                                        Foreground="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='MinimalistMono#F4F4F6#8E8E93'}">
+                                    <Button.CommandParameter>
+                                        <themes:ThemeType>MinimalistMono</themes:ThemeType>
+                                    </Button.CommandParameter>
+                                    <TextBlock Text="⬛ Minimal" FontSize="10"/>
+                                </Button>
+
+                                <!-- Retro Pixel -->
+                                <Button Style="{StaticResource HardwareThemeRockerButtonStyle}" Margin="0,0,2,0"
+                                        Command="{Binding ChangeThemeCommand}"
+                                        Background="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='RetroPixel#16161A#00000000'}"
+                                        BorderBrush="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='RetroPixel#2EFFFFFF#00000000'}"
+                                        Foreground="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='RetroPixel#F4F4F6#8E8E93'}">
+                                    <Button.CommandParameter>
+                                        <themes:ThemeType>RetroPixel</themes:ThemeType>
+                                    </Button.CommandParameter>
+                                    <TextBlock Text="👾 Pixel" FontSize="10"/>
+                                </Button>
+
+                                <!-- Cyberpunk Neon -->
+                                <Button Style="{StaticResource HardwareThemeRockerButtonStyle}"
+                                        Command="{Binding ChangeThemeCommand}"
+                                        Background="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='CyberpunkNeon#16161A#00000000'}"
+                                        BorderBrush="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='CyberpunkNeon#2EFFFFFF#00000000'}"
+                                        Foreground="{Binding CurrentTheme, Converter={StaticResource EqualityToCustomBrushConverter}, ConverterParameter='CyberpunkNeon#F4F4F6#8E8E93'}">
+                                    <Button.CommandParameter>
+                                        <themes:ThemeType>CyberpunkNeon</themes:ThemeType>
+                                    </Button.CommandParameter>
+                                    <TextBlock Text="⚡ Cyber" FontSize="10"/>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ============================================================ -->
+            <!-- TAB 1: KHÁM PHÁ GÓI WIDGET (STORE CATALOG HARDWARE BENTO)     -->
+            <!-- ============================================================ -->
+            <Grid Grid.Row="1" Visibility="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=ExplorePacks}">
+                <Grid.RowDefinitions>
+                    <!-- Header Banner -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Packs Bento Scroll Area -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header Banner -->
+                <Border Grid.Row="0" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,0,0,1" Padding="24,14">
+                    <DockPanel LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Left">
+                            <TextBlock Text="Khám Phá Gói Tiện Ích (Widget Packs)" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                            <TextBlock Text="Cá nhân hóa màn hình Windows 11 với 6 gói tiện ích chuyên biệt. 4 widget chính thức đã sẵn sàng mở lên Desktop." 
+                                       FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,3,0,0"/>
+                        </StackPanel>
+
+                        <!-- Hardware Telemetry Status Pill -->
+                        <Border DockPanel.Dock="Right" 
+                                Background="{StaticResource Hardware.Surface.Cavity}" 
+                                BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                                BorderThickness="1" CornerRadius="8" Padding="10,6" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="6" Height="6" Fill="{StaticResource Hardware.Accent.Green}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="4 WIDGET SẴN SÀNG CHẠY" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Accent.Green}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </DockPanel>
+                </Border>
+
+                <!-- Six Packs in 2-Column Bento Hardware Grid -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,16">
+                    <ItemsControl ItemsSource="{Binding Packs}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2" Margin="0,0,-12,0"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource HardwarePackCardStyle}" Margin="0,0,12,14">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Pack Header & Status -->
+                                        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,8">
+                                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}" VerticalAlignment="Center"/>
+                                                <Border Background="{StaticResource Hardware.Surface.Cavity}" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" CornerRadius="5" Padding="6,2" Margin="8,0,0,0">
+                                                    <TextBlock Text="{Binding BadgeText}" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="Bold" Foreground="{Binding BadgeColor}"/>
+                                                </Border>
+                                            </StackPanel>
+
+                                            <!-- Trial or Unlock Actions with Braun Keycaps -->
+                                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                                <Button Content="⚡ Mở Khóa" Style="{StaticResource BraunKeycapPrimaryButtonStyle}" Padding="10,5" FontSize="10.5" Margin="4,0,0,0"
+                                                        Command="{Binding DataContext.PurchasePackCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding PackId}"
+                                                        Visibility="{Binding CanTrial, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                <Button Content="⏳ Dùng Thử 15P" Style="{StaticResource BraunKeycapAccentButtonStyle}" Padding="10,5" FontSize="10.5" Margin="4,0,0,0"
+                                                        Command="{Binding DataContext.StartTrialCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding PackId}"
+                                                        Visibility="{Binding CanTrial, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                            </StackPanel>
+                                        </DockPanel>
+
+                                        <!-- Pack Description -->
+                                        <TextBlock Grid.Row="1" Text="{Binding Description}" FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,12" TextWrapping="Wrap"/>
+
+                                        <!-- Micro-Widgets Recessed Container (14-radius cavity) -->
+                                        <Border Grid.Row="2" 
+                                                Background="{StaticResource Hardware.Surface.Cavity}" 
+                                                BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                                                BorderThickness="1" 
+                                                CornerRadius="{StaticResource Hardware.CornerRadius.Tile}" 
+                                                Padding="8">
+                                            <ItemsControl ItemsSource="{Binding Widgets}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <!-- Individual Micro-Widget Tile -->
+                                                        <Border Background="{StaticResource Hardware.Surface.PanelElevated}" 
+                                                                BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                                                                BorderThickness="1" 
+                                                                CornerRadius="8" 
+                                                                Padding="10,8" 
+                                                                Margin="0,0,0,6">
+                                                            <DockPanel LastChildFill="False">
+                                                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                                                    <!-- Semantic Preview Tile -->
+                                                                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource WidgetSemanticPreviewTemplate}" Margin="0,0,10,0"/>
+
+                                                                    <!-- Widget Identity & Spec Stamp -->
+                                                                    <StackPanel VerticalAlignment="Center">
+                                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <TextBlock Text="{Binding Name}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Text.Primary}" VerticalAlignment="Center"/>
+                                                                            <!-- Technical DIP Spec Stamp -->
+                                                                            <Border Background="{StaticResource Hardware.Surface.Cavity}" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" CornerRadius="4" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                                                <TextBlock Text="{Binding SizeText}" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" Foreground="{StaticResource Hardware.Text.Muted}"/>
+                                                                            </Border>
+                                                                        </StackPanel>
+                                                                        <TextBlock Text="{Binding Description}" FontSize="10" Foreground="{StaticResource Hardware.Text.Dim}" TextTrimming="CharacterEllipsis" MaxWidth="250" Margin="0,2,0,0"/>
+                                                                    </StackPanel>
+                                                                </StackPanel>
+
+                                                                <!-- Right: Mechanical Toggle or Preview Badge -->
+                                                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                                                    <!-- Mechanical Toggle Button (For Live Widgets) -->
+                                                                    <Button Command="{Binding DataContext.ToggleWidgetCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                            CommandParameter="{Binding WidgetId}"
+                                                                            FocusVisualStyle="{StaticResource HardwareFocusVisual}"
+                                                                            Cursor="Hand"
+                                                                            MinHeight="30"
+                                                                            Padding="10,4">
+                                                                        <Button.Style>
+                                                                            <Style TargetType="Button">
+                                                                                <Setter Property="Background" Value="{StaticResource Hardware.Surface.PanelElevated}"/>
+                                                                                <Setter Property="BorderBrush" Value="{StaticResource Hardware.Border.Outer}"/>
+                                                                                <Setter Property="BorderThickness" Value="1"/>
+                                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                                <Setter Property="Template">
+                                                                                    <Setter.Value>
+                                                                                        <ControlTemplate TargetType="Button">
+                                                                                            <Border x:Name="border"
+                                                                                                    Background="{TemplateBinding Background}"
+                                                                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                                                                    CornerRadius="6"
+                                                                                                    Padding="{TemplateBinding Padding}"
+                                                                                                    RenderTransformOrigin="0.5,0.5">
+                                                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                                            </Border>
+                                                                                            <ControlTemplate.Triggers>
+                                                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Hardware.Border.Hover}"/>
+                                                                                                </Trigger>
+                                                                                                <Trigger Property="IsPressed" Value="True">
+                                                                                                    <Setter TargetName="border" Property="RenderTransform">
+                                                                                                        <Setter.Value>
+                                                                                                            <TransformGroup>
+                                                                                                                <ScaleTransform ScaleX="0.96" ScaleY="0.96"/>
+                                                                                                                <TranslateTransform Y="1"/>
+                                                                                                            </TransformGroup>
+                                                                                                        </Setter.Value>
+                                                                                                    </Setter>
+                                                                                                </Trigger>
+                                                                                            </ControlTemplate.Triggers>
+                                                                                        </ControlTemplate>
+                                                                                    </Setter.Value>
+                                                                                </Setter>
+                                                                                <Style.Triggers>
+                                                                                    <MultiDataTrigger>
+                                                                                        <MultiDataTrigger.Conditions>
+                                                                                            <Condition Binding="{Binding IsAvailable}" Value="True"/>
+                                                                                            <Condition Binding="{Binding IsOpen}" Value="False"/>
+                                                                                        </MultiDataTrigger.Conditions>
+                                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                                        <Setter Property="Background" Value="{StaticResource Hardware.Surface.PanelElevated}"/>
+                                                                                        <Setter Property="BorderBrush" Value="{StaticResource Hardware.Border.Outer}"/>
+                                                                                    </MultiDataTrigger>
+                                                                                    <MultiDataTrigger>
+                                                                                        <MultiDataTrigger.Conditions>
+                                                                                            <Condition Binding="{Binding IsAvailable}" Value="True"/>
+                                                                                            <Condition Binding="{Binding IsOpen}" Value="True"/>
+                                                                                        </MultiDataTrigger.Conditions>
+                                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                                        <Setter Property="Background" Value="#14281E"/>
+                                                                                        <Setter Property="BorderBrush" Value="{StaticResource Hardware.Accent.Green}"/>
+                                                                                    </MultiDataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Button.Style>
+                                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <!-- 6-DIP Mechanical LED Indicator -->
+                                                                            <Ellipse Width="6" Height="6" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                                                <Ellipse.Style>
+                                                                                    <Style TargetType="Ellipse">
+                                                                                        <Setter Property="Fill" Value="{StaticResource Hardware.Accent.Orange}"/>
+                                                                                        <Style.Triggers>
+                                                                                            <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                                                                                                <Setter Property="Fill" Value="{StaticResource Hardware.Accent.Green}"/>
+                                                                                            </DataTrigger>
+                                                                                        </Style.Triggers>
+                                                                                    </Style>
+                                                                                </Ellipse.Style>
+                                                                            </Ellipse>
+                                                                            <!-- Mechanical State Label -->
+                                                                            <TextBlock FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center">
+                                                                                <TextBlock.Style>
+                                                                                    <Style TargetType="TextBlock">
+                                                                                        <Setter Property="Text" Value="➕ BẬT LÊN"/>
+                                                                                        <Setter Property="Foreground" Value="{StaticResource Hardware.Text.Primary}"/>
+                                                                                        <Style.Triggers>
+                                                                                            <DataTrigger Binding="{Binding IsOpen}" Value="True">
+                                                                                                <Setter Property="Text" Value="✓ ĐANG BẬT"/>
+                                                                                                <Setter Property="Foreground" Value="{StaticResource Hardware.Accent.Green}"/>
+                                                                                            </DataTrigger>
+                                                                                        </Style.Triggers>
+                                                                                    </Style>
+                                                                                </TextBlock.Style>
+                                                                            </TextBlock>
+                                                                        </StackPanel>
+                                                                    </Button>
+
+                                                                    <!-- Preview / Stub Badge (Hardware Spec Stamp) -->
+                                                                    <Border Background="{StaticResource Hardware.Surface.Cavity}" 
+                                                                            BorderBrush="{StaticResource Hardware.Border.Outer}" 
+                                                                            BorderThickness="1" 
+                                                                            CornerRadius="5" Padding="8,4" Margin="6,0,0,0"
+                                                                            Visibility="{Binding IsAvailable, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                                                                        <TextBlock Text="Xem Trước / Demo" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" Foreground="{StaticResource Hardware.Text.Muted}"/>
+                                                                    </Border>
+                                                                </StackPanel>
+                                                            </DockPanel>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- ============================================================ -->
+            <!-- TAB 2: WIDGET ĐANG BẬT (HARDWARE ACTIVE CONSOLE BENTO)      -->
+            <!-- ============================================================ -->
+            <Grid Grid.Row="1" Visibility="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=ActiveWidgets}">
+                <Grid.RowDefinitions>
+                    <!-- Header -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Asymmetric Bento Console for 4 Active Widgets -->
+                    <RowDefinition Height="*"/>
+                    <!-- Batch Action Console Strip -->
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Border Grid.Row="0" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,0,0,1" Padding="24,14">
+                    <DockPanel LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Left">
+                            <TextBlock Text="Quản Lý Widget Đang Hoạt Động" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                            <TextBlock Text="Bật, tắt và cấu hình chế độ xuyên thấu chuột (Ghost Mode) cho các widget trên màn hình Desktop" 
+                                       FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- 4 Live Widgets in Asymmetric 2-Column Bento Console Grid -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <!-- Left Column: Compact / Standard Instruments (Clock & Deadline) -->
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="16"/>
+                            <!-- Right Column: Expansive Instruments (Lunar & Schedule) -->
+                            <ColumnDefinition Width="1.18*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="16"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Hardware Console 1: Đồng Hồ Số Fluent (172 x 80 DIPs) -->
+                        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BentoCardStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Header: Emblem, Spec & Live LED Indicator -->
+                                <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,12">
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                        <Border Width="40" Height="40" Background="{StaticResource Hardware.Surface.Cavity}" 
+                                                BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" 
+                                                CornerRadius="10" Margin="0,0,12,0">
+                                            <TextBlock Text="&#xE823;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                                       FontSize="18" Foreground="{StaticResource Hardware.Accent.Green}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Đồng Hồ Số Fluent" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                <TextBlock Text="BASE PACK" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Text.Muted}"/>
+                                                <TextBlock Text=" • " FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" Foreground="{StaticResource Hardware.Text.Dim}"/>
+                                                <TextBlock Text="[172 × 80 DIPs]" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" Foreground="{StaticResource Hardware.Text.Dim}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Tactile Live/StandBy LED Capsule -->
+                                    <Border DockPanel.Dock="Right" CornerRadius="12" Padding="9,4" VerticalAlignment="Center"
+                                            Background="{StaticResource Hardware.Surface.Cavity}" 
+                                            BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center"
+                                                     Fill="{Binding IsClockOpen, Converter={StaticResource BooleanToBrushConverter}, ConverterParameter='#10B981|#3A3A42'}"/>
+                                            <TextBlock Text="{Binding IsClockOpen, Converter={StaticResource BooleanToStringConverter}, ConverterParameter='ONLINE|STANDBY'}" 
+                                                       FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="Bold"
+                                                       Foreground="{Binding IsClockOpen, Converter={StaticResource BooleanToBrushConverter}, ConverterParameter='#10B981|#8E8E93'}"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DockPanel>
+
+                                <!-- Recessed Cavity: Copy & Engine Telemetry -->
+                                <Border Grid.Row="1" Background="{StaticResource Hardware.Surface.Cavity}" 
+                                        CornerRadius="{StaticResource Hardware.CornerRadius.Tile}" 
+                                        BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" 
+                                        Padding="14,12" Margin="0,0,0,16">
+                                    <StackPanel>
+                                        <TextBlock Text="Đồng hồ số thời gian thực hiển thị giờ, phút, giây và thứ ngày tháng. Tự động đóng băng 0% CPU khi chơi game Fullscreen." 
+                                                   FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" TextWrapping="Wrap"/>
+                                        <Border Margin="0,10,0,0" Padding="0,8,0,0" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,1,0,0">
+                                            <DockPanel LastChildFill="False">
+                                                <TextBlock DockPanel.Dock="Left" Text="ENGINE // DWM ZERO-CPU • 1HZ TICK" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" Foreground="{StaticResource Hardware.Text.Dim}" VerticalAlignment="Center"/>
+                                                <TextBlock DockPanel.Dock="Right" Text="STANDBY OS" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" Foreground="{StaticResource Hardware.Accent.Orange}" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Mechanical Control Footer: Open/Close Toggle & Ghost Switch -->
+                                <DockPanel Grid.Row="2" LastChildFill="False">
+                                    <Button DockPanel.Dock="Left" Command="{Binding ToggleWidgetCommand}" CommandParameter="omniwidget.base.clock"
+                                            Style="{StaticResource BraunKeycapButtonStyle}" Padding="16,7" MinHeight="34">
+                                        <Button.Background>
+                                            <Binding Path="IsClockOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#241416|#16161A"/>
+                                        </Button.Background>
+                                        <Button.BorderBrush>
+                                            <Binding Path="IsClockOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#40EF4444|#14FFFFFF"/>
+                                        </Button.BorderBrush>
+                                        <Button.Foreground>
+                                            <Binding Path="IsClockOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#EF4444|#F4F4F6"/>
+                                        </Button.Foreground>
+                                        <TextBlock Text="{Binding IsClockOpen, Converter={StaticResource BooleanToStringConverter}, ConverterParameter='⏻ Tắt Widget|⏻ Bật Lên Desktop'}" FontWeight="SemiBold"/>
+                                    </Button>
+
+                                    <Button DockPanel.Dock="Right" Command="{Binding ToggleGhostCommand}" CommandParameter="omniwidget.base.clock"
+                                            Style="{StaticResource BraunKeycapButtonStyle}" Padding="12,7" MinHeight="34">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE890;" FontFamily="{StaticResource Hardware.Font.Icons}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <TextBlock Text="Ghost (Xuyên Thấu)" FontSize="11" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DockPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Hardware Console 2: Lịch Âm Việt Nam (172 x 172 DIPs) -->
+                        <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource BentoCardStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Header: Emblem, Spec & Live LED Indicator -->
+                                <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,12">
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                        <Border Width="40" Height="40" Background="{StaticResource Hardware.Surface.Cavity}" 
+                                                BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" 
+                                                CornerRadius="10" Margin="0,0,12,0">
+                                            <TextBlock Text="&#xE787;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                                       FontSize="18" Foreground="{StaticResource Hardware.Accent.Blue}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Lịch Âm Việt Nam" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                <TextBlock Text="STUDY &amp; LOCAL" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Text.Muted}"/>
+                                                <TextBlock Text=" • " FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" Foreground="{StaticResource Hardware.Text.Dim}"/>
+                                                <TextBlock Text="[172 × 172 DIPs]" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" Foreground="{StaticResource Hardware.Text.Dim}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Tactile Live/StandBy LED Capsule -->
+                                    <Border DockPanel.Dock="Right" CornerRadius="12" Padding="9,4" VerticalAlignment="Center"
+                                            Background="{StaticResource Hardware.Surface.Cavity}" 
+                                            BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center"
+                                                     Fill="{Binding IsLunarOpen, Converter={StaticResource BooleanToBrushConverter}, ConverterParameter='#10B981|#3A3A42'}"/>
+                                            <TextBlock Text="{Binding IsLunarOpen, Converter={StaticResource BooleanToStringConverter}, ConverterParameter='ONLINE|STANDBY'}" 
+                                                       FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="Bold"
+                                                       Foreground="{Binding IsLunarOpen, Converter={StaticResource BooleanToBrushConverter}, ConverterParameter='#10B981|#8E8E93'}"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DockPanel>
+
+                                <!-- Recessed Cavity: Copy & Engine Telemetry -->
+                                <Border Grid.Row="1" Background="{StaticResource Hardware.Surface.Cavity}" 
+                                        CornerRadius="{StaticResource Hardware.CornerRadius.Tile}" 
+                                        BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" 
+                                        Padding="14,12" Margin="0,0,0,16">
+                                    <StackPanel>
+                                        <TextBlock Text="Lịch vạn niên thuật toán Hồ Ngọc Đức: ngày hoàng đạo, Can Chi năm/tháng/ngày, 24 Tiết khí và nhắc nhở Mùng 1 &amp; Rằm." 
+                                                   FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" TextWrapping="Wrap"/>
+                                        <Border Margin="0,10,0,0" Padding="0,8,0,0" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,1,0,0">
+                                            <DockPanel LastChildFill="False">
+                                                <TextBlock DockPanel.Dock="Left" Text="ALGORITHM // HỒ NGỌC ĐỨC • 24 SOLAR TERMS" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" Foreground="{StaticResource Hardware.Text.Dim}" VerticalAlignment="Center"/>
+                                                <TextBlock DockPanel.Dock="Right" Text="CAN CHI MATRIX" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" Foreground="{StaticResource Hardware.Accent.Orange}" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Mechanical Control Footer: Open/Close Toggle & Ghost Switch -->
+                                <DockPanel Grid.Row="2" LastChildFill="False">
+                                    <Button DockPanel.Dock="Left" Command="{Binding ToggleWidgetCommand}" CommandParameter="omniwidget.studylocal.lunarcalendar"
+                                            Style="{StaticResource BraunKeycapButtonStyle}" Padding="16,7" MinHeight="34">
+                                        <Button.Background>
+                                            <Binding Path="IsLunarOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#241416|#16161A"/>
+                                        </Button.Background>
+                                        <Button.BorderBrush>
+                                            <Binding Path="IsLunarOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#40EF4444|#14FFFFFF"/>
+                                        </Button.BorderBrush>
+                                        <Button.Foreground>
+                                            <Binding Path="IsLunarOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#EF4444|#F4F4F6"/>
+                                        </Button.Foreground>
+                                        <TextBlock Text="{Binding IsLunarOpen, Converter={StaticResource BooleanToStringConverter}, ConverterParameter='⏻ Tắt Widget|⏻ Bật Lên Desktop'}" FontWeight="SemiBold"/>
+                                    </Button>
+
+                                    <Button DockPanel.Dock="Right" Command="{Binding ToggleGhostCommand}" CommandParameter="omniwidget.studylocal.lunarcalendar"
+                                            Style="{StaticResource BraunKeycapButtonStyle}" Padding="12,7" MinHeight="34">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE890;" FontFamily="{StaticResource Hardware.Font.Icons}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <TextBlock Text="Ghost (Xuyên Thấu)" FontSize="11" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DockPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Hardware Console 3: Đếm Ngược Deadline (172 x 80 DIPs) -->
+                        <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BentoCardStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Header: Emblem, Spec & Live LED Indicator -->
+                                <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,12">
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                        <Border Width="40" Height="40" Background="{StaticResource Hardware.Surface.Cavity}" 
+                                                BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" 
+                                                CornerRadius="10" Margin="0,0,12,0">
+                                            <TextBlock Text="&#xE916;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                                       FontSize="18" Foreground="{StaticResource Hardware.Accent.Orange}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Đếm Ngược Deadline" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                <TextBlock Text="STUDY &amp; LOCAL" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Text.Muted}"/>
+                                                <TextBlock Text=" • " FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" Foreground="{StaticResource Hardware.Text.Dim}"/>
+                                                <TextBlock Text="[172 × 80 DIPs]" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" Foreground="{StaticResource Hardware.Text.Dim}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Tactile Live/StandBy LED Capsule -->
+                                    <Border DockPanel.Dock="Right" CornerRadius="12" Padding="9,4" VerticalAlignment="Center"
+                                            Background="{StaticResource Hardware.Surface.Cavity}" 
+                                            BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center"
+                                                     Fill="{Binding IsDeadlineOpen, Converter={StaticResource BooleanToBrushConverter}, ConverterParameter='#10B981|#3A3A42'}"/>
+                                            <TextBlock Text="{Binding IsDeadlineOpen, Converter={StaticResource BooleanToStringConverter}, ConverterParameter='ONLINE|STANDBY'}" 
+                                                       FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="Bold"
+                                                       Foreground="{Binding IsDeadlineOpen, Converter={StaticResource BooleanToBrushConverter}, ConverterParameter='#10B981|#8E8E93'}"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DockPanel>
+
+                                <!-- Recessed Cavity: Copy & Engine Telemetry -->
+                                <Border Grid.Row="1" Background="{StaticResource Hardware.Surface.Cavity}" 
+                                        CornerRadius="{StaticResource Hardware.CornerRadius.Tile}" 
+                                        BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" 
+                                        Padding="14,12" Margin="0,0,0,16">
+                                    <StackPanel>
+                                        <TextBlock Text="Đồng hồ đếm ngược từng giây đến bài tập / hạn chót. Cảnh báo khẩn cấp đổi màu đỏ khi còn dưới 24 giờ. Đồng bộ dữ liệu real-time." 
+                                                   FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" TextWrapping="Wrap"/>
+                                        <Border Margin="0,10,0,0" Padding="0,8,0,0" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,1,0,0">
+                                            <DockPanel LastChildFill="False">
+                                                <TextBlock DockPanel.Dock="Left" Text="TELEMETRY // REAL-TIME DISK STORAGE" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" Foreground="{StaticResource Hardware.Text.Dim}" VerticalAlignment="Center"/>
+                                                <TextBlock DockPanel.Dock="Right" Text="&lt;24H RED ALERT" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" Foreground="{StaticResource Hardware.Accent.Orange}" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Mechanical Control Footer: Open/Close Toggle & Ghost Switch -->
+                                <DockPanel Grid.Row="2" LastChildFill="False">
+                                    <Button DockPanel.Dock="Left" Command="{Binding ToggleWidgetCommand}" CommandParameter="omniwidget.studylocal.deadline"
+                                            Style="{StaticResource BraunKeycapButtonStyle}" Padding="16,7" MinHeight="34">
+                                        <Button.Background>
+                                            <Binding Path="IsDeadlineOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#241416|#16161A"/>
+                                        </Button.Background>
+                                        <Button.BorderBrush>
+                                            <Binding Path="IsDeadlineOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#40EF4444|#14FFFFFF"/>
+                                        </Button.BorderBrush>
+                                        <Button.Foreground>
+                                            <Binding Path="IsDeadlineOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#EF4444|#F4F4F6"/>
+                                        </Button.Foreground>
+                                        <TextBlock Text="{Binding IsDeadlineOpen, Converter={StaticResource BooleanToStringConverter}, ConverterParameter='⏻ Tắt Widget|⏻ Bật Lên Desktop'}" FontWeight="SemiBold"/>
+                                    </Button>
+
+                                    <Button DockPanel.Dock="Right" Command="{Binding ToggleGhostCommand}" CommandParameter="omniwidget.studylocal.deadline"
+                                            Style="{StaticResource BraunKeycapButtonStyle}" Padding="12,7" MinHeight="34">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE890;" FontFamily="{StaticResource Hardware.Font.Icons}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <TextBlock Text="Ghost (Xuyên Thấu)" FontSize="11" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DockPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Hardware Console 4: Thời Khóa Biểu Sinh Viên (356 x 172 DIPs) -->
+                        <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BentoCardStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Header: Emblem, Spec & Live LED Indicator -->
+                                <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,12">
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                        <Border Width="40" Height="40" Background="{StaticResource Hardware.Surface.Cavity}" 
+                                                BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" 
+                                                CornerRadius="10" Margin="0,0,12,0">
+                                            <TextBlock Text="&#xE7BE;" FontFamily="{StaticResource Hardware.Font.Icons}" 
+                                                       FontSize="18" Foreground="{StaticResource Hardware.Accent.Blue}" 
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Thời Khóa Biểu Sinh Viên" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                <TextBlock Text="STUDY &amp; LOCAL" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Text.Muted}"/>
+                                                <TextBlock Text=" • " FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" Foreground="{StaticResource Hardware.Text.Dim}"/>
+                                                <TextBlock Text="[356 × 172 DIPs]" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" Foreground="{StaticResource Hardware.Text.Dim}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Tactile Live/StandBy LED Capsule -->
+                                    <Border DockPanel.Dock="Right" CornerRadius="12" Padding="9,4" VerticalAlignment="Center"
+                                            Background="{StaticResource Hardware.Surface.Cavity}" 
+                                            BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center"
+                                                     Fill="{Binding IsScheduleOpen, Converter={StaticResource BooleanToBrushConverter}, ConverterParameter='#10B981|#3A3A42'}"/>
+                                            <TextBlock Text="{Binding IsScheduleOpen, Converter={StaticResource BooleanToStringConverter}, ConverterParameter='ONLINE|STANDBY'}" 
+                                                       FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9.5" FontWeight="Bold"
+                                                       Foreground="{Binding IsScheduleOpen, Converter={StaticResource BooleanToBrushConverter}, ConverterParameter='#10B981|#8E8E93'}"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DockPanel>
+
+                                <!-- Recessed Cavity: Copy & Engine Telemetry -->
+                                <Border Grid.Row="1" Background="{StaticResource Hardware.Surface.Cavity}" 
+                                        CornerRadius="{StaticResource Hardware.CornerRadius.Tile}" 
+                                        BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" 
+                                        Padding="14,12" Margin="0,0,0,16">
+                                    <StackPanel>
+                                        <TextBlock Text="Thời khóa biểu thông minh theo thứ trong tuần, nhận diện ca học kế tiếp, đếm ngược giờ vào lớp, hiển thị phòng học và giảng viên." 
+                                                   FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" TextWrapping="Wrap"/>
+                                        <Border Margin="0,10,0,0" Padding="0,8,0,0" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,1,0,0">
+                                            <DockPanel LastChildFill="False">
+                                                <TextBlock DockPanel.Dock="Left" Text="SEQUENCER // 7-DAY SCHEDULE MATRIX" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" Foreground="{StaticResource Hardware.Text.Dim}" VerticalAlignment="Center"/>
+                                                <TextBlock DockPanel.Dock="Right" Text="NEXT-CLASS TIMER" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" Foreground="{StaticResource Hardware.Accent.Orange}" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Mechanical Control Footer: Open/Close Toggle & Ghost Switch -->
+                                <DockPanel Grid.Row="2" LastChildFill="False">
+                                    <Button DockPanel.Dock="Left" Command="{Binding ToggleWidgetCommand}" CommandParameter="omniwidget.studylocal.schedule"
+                                            Style="{StaticResource BraunKeycapButtonStyle}" Padding="16,7" MinHeight="34">
+                                        <Button.Background>
+                                            <Binding Path="IsScheduleOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#241416|#16161A"/>
+                                        </Button.Background>
+                                        <Button.BorderBrush>
+                                            <Binding Path="IsScheduleOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#40EF4444|#14FFFFFF"/>
+                                        </Button.BorderBrush>
+                                        <Button.Foreground>
+                                            <Binding Path="IsScheduleOpen" Converter="{StaticResource BooleanToBrushConverter}" ConverterParameter="#EF4444|#F4F4F6"/>
+                                        </Button.Foreground>
+                                        <TextBlock Text="{Binding IsScheduleOpen, Converter={StaticResource BooleanToStringConverter}, ConverterParameter='⏻ Tắt Widget|⏻ Bật Lên Desktop'}" FontWeight="SemiBold"/>
+                                    </Button>
+
+                                    <Button DockPanel.Dock="Right" Command="{Binding ToggleGhostCommand}" CommandParameter="omniwidget.studylocal.schedule"
+                                            Style="{StaticResource BraunKeycapButtonStyle}" Padding="12,7" MinHeight="34">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE890;" FontFamily="{StaticResource Hardware.Font.Icons}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                            <TextBlock Text="Ghost (Xuyên Thấu)" FontSize="11" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DockPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+
+                <!-- Batch Action Console Strip -->
+                <Border Grid.Row="2" Background="{StaticResource Hardware.Surface.Cavity}" 
+                        BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,1,0,0" 
+                        Padding="24,12">
+                    <DockPanel LastChildFill="False">
+                        <Button DockPanel.Dock="Left" Command="{Binding ShowAllWidgetsCommand}" 
+                                Style="{StaticResource BraunKeycapAccentButtonStyle}" Padding="18,8">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🚀 " FontSize="12" VerticalAlignment="Center"/>
+                                <TextBlock Text="Mở Cả 4 Widget Lên Desktop" FontWeight="Bold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button DockPanel.Dock="Right" Command="{Binding HideAllWidgetsCommand}" 
+                                Style="{StaticResource BraunKeycapButtonStyle}" Padding="14,8">
+                            <TextBlock Text="Ẩn Toàn Bộ"/>
+                        </Button>
+
+                        <Button DockPanel.Dock="Right" Command="{Binding ToggleAllGhostModeCommand}" 
+                                Style="{StaticResource BraunKeycapButtonStyle}" Margin="0,0,10,0" Padding="14,8">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE890;" FontFamily="{StaticResource Hardware.Font.Icons}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="Đổi Ghost Toàn Bộ (Ctrl+Alt+W)" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- ============================================================ -->
+            <!-- TAB 3: QUẢN LÝ DỮ LIỆU LỊCH / DEADLINE (VISUAL DATA EDITORS) -->
+            <!-- ============================================================ -->
+            <Grid Grid.Row="1" Visibility="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=DataEditor}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,0,0,1" Padding="24,14">
+                    <StackPanel>
+                        <TextBlock Text="Trình Chỉnh Sửa Dữ Liệu Trực Quan (Visual Editors)" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                        <TextBlock Text="Mọi thay đổi khi bấm Lưu sẽ tự động đồng bộ theo thời gian thực (Real-time) ra các widget ngoài màn hình Desktop." 
+                                   FontSize="11" Foreground="{StaticResource Hardware.Accent.Blue}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Two Bento Columns: Left = Deadline, Right = Schedule -->
+                <Grid Grid.Row="1" Margin="20,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- CỘT 1: QUẢN LÝ DEADLINE -->
+                    <Border Grid.Column="0" Style="{StaticResource BentoCardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="130"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Deadline Header -->
+                            <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                    <TextBlock Text="⏳" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Quản Lý Deadline" FontSize="13" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Button DockPanel.Dock="Right" Command="{Binding NewDeadlineCommand}" 
+                                        Style="{StaticResource BraunKeycapButtonStyle}" Padding="10,4" FontSize="11">
+                                    <TextBlock Text="+ Thêm Mới"/>
+                                </Button>
+                            </DockPanel>
+
+                            <!-- Deadline ListBox -->
+                            <Border Grid.Row="1" Background="{StaticResource Hardware.Surface.Cavity}" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" CornerRadius="8" Padding="4">
+                                <ListBox ItemsSource="{Binding Deadlines}" SelectedItem="{Binding SelectedDeadline}" 
+                                         Background="Transparent" BorderThickness="0" Foreground="{StaticResource Hardware.Text.Primary}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="4,4" LastChildFill="False">
+                                                <StackPanel DockPanel.Dock="Left">
+                                                    <TextBlock Text="{Binding Title}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                                    <TextBlock Text="{Binding Subject}" FontSize="10" Foreground="{StaticResource Hardware.Text.Muted}"/>
+                                                </StackPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding DueDate, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}"
+                                                           FontSize="10" Foreground="{StaticResource Hardware.Accent.Orange}" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Border>
+
+                            <TextBlock Grid.Row="2" Text="THÔNG TIN CHI TIẾT DEADLINE" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,12,0,8"/>
+
+                            <!-- Deadline Form -->
+                            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="0,0,4,0">
+                                    <TextBlock Text="Tên môn / Dự án / Bài tập:" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                    <TextBox Text="{Binding DeadlineTitle, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                                    <TextBlock Text="Môn học / Mô tả vắn tắt:" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                    <TextBox Text="{Binding DeadlineSubject, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                                    <TextBlock Text="Ngày hết hạn:" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                    <DatePicker SelectedDate="{Binding DeadlineDueDate}" Margin="0,0,0,8"/>
+
+                                    <TextBlock Text="Giờ &amp; Phút hết hạn:" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ComboBox Grid.Column="0" ItemsSource="{Binding AvailableHours}" SelectedItem="{Binding DeadlineDueHour}"/>
+                                        <ComboBox Grid.Column="2" ItemsSource="{Binding AvailableMinutes}" SelectedItem="{Binding DeadlineDueMinute}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <!-- Deadline Action Bar & Sync Status -->
+                            <StackPanel Grid.Row="4" Margin="0,10,0,0">
+                                <DockPanel LastChildFill="False">
+                                    <Button DockPanel.Dock="Left" Command="{Binding SaveDeadlineCommand}" 
+                                            Style="{StaticResource BraunKeycapPrimaryButtonStyle}" Padding="14,6">
+                                        <TextBlock Text="💾 Lưu &amp; Đồng Bộ"/>
+                                    </Button>
+
+                                    <Button DockPanel.Dock="Right" Command="{Binding DeleteDeadlineCommand}" 
+                                            Style="{StaticResource BraunKeycapDangerButtonStyle}"
+                                            IsEnabled="{Binding IsEditingDeadline}">
+                                        <TextBlock Text="🗑 Xóa"/>
+                                    </Button>
+                                </DockPanel>
+
+                                <TextBlock Text="{Binding DeadlineSyncStatus}" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10" Foreground="{StaticResource Hardware.Accent.Green}" 
+                                           FontWeight="SemiBold" Margin="0,6,0,0"
+                                           Visibility="{Binding HasDeadlineSyncStatus, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- CỘT 2: QUẢN LÝ THỜI KHÓA BIỂU -->
+                    <Border Grid.Column="2" Style="{StaticResource BentoCardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="110"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Schedule Header -->
+                            <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                    <TextBlock Text="🎓" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Quản Lý Thời Khóa Biểu" FontSize="13" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Button DockPanel.Dock="Right" Command="{Binding NewClassCommand}" 
+                                        Style="{StaticResource BraunKeycapButtonStyle}" Padding="10,4" FontSize="11">
+                                    <TextBlock Text="+ Thêm Ca"/>
+                                </Button>
+                            </DockPanel>
+
+                            <!-- Day of Week Selector Buttons (T2 -> CN) -->
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+                                <Button Command="{Binding SelectScheduleDayCommand}" CommandParameter="Monday" Content="T2" Padding="7,3" Margin="0,0,3,0">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource BraunKeycapButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedScheduleDay}" Value="Monday">
+                                                    <Setter Property="Background" Value="{StaticResource Hardware.Accent.Blue}"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <Button Command="{Binding SelectScheduleDayCommand}" CommandParameter="Tuesday" Content="T3" Padding="7,3" Margin="0,0,3,0">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource BraunKeycapButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedScheduleDay}" Value="Tuesday">
+                                                    <Setter Property="Background" Value="{StaticResource Hardware.Accent.Blue}"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <Button Command="{Binding SelectScheduleDayCommand}" CommandParameter="Wednesday" Content="T4" Padding="7,3" Margin="0,0,3,0">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource BraunKeycapButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedScheduleDay}" Value="Wednesday">
+                                                    <Setter Property="Background" Value="{StaticResource Hardware.Accent.Blue}"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <Button Command="{Binding SelectScheduleDayCommand}" CommandParameter="Thursday" Content="T5" Padding="7,3" Margin="0,0,3,0">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource BraunKeycapButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedScheduleDay}" Value="Thursday">
+                                                    <Setter Property="Background" Value="{StaticResource Hardware.Accent.Blue}"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <Button Command="{Binding SelectScheduleDayCommand}" CommandParameter="Friday" Content="T6" Padding="7,3" Margin="0,0,3,0">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource BraunKeycapButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedScheduleDay}" Value="Friday">
+                                                    <Setter Property="Background" Value="{StaticResource Hardware.Accent.Blue}"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <Button Command="{Binding SelectScheduleDayCommand}" CommandParameter="Saturday" Content="T7" Padding="7,3" Margin="0,0,3,0">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource BraunKeycapButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedScheduleDay}" Value="Saturday">
+                                                    <Setter Property="Background" Value="{StaticResource Hardware.Accent.Blue}"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <Button Command="{Binding SelectScheduleDayCommand}" CommandParameter="Sunday" Content="CN" Padding="7,3">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource BraunKeycapButtonStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedScheduleDay}" Value="Sunday">
+                                                    <Setter Property="Background" Value="{StaticResource Hardware.Accent.Blue}"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </StackPanel>
+
+                            <!-- Day Classes ListBox -->
+                            <Border Grid.Row="2" Background="{StaticResource Hardware.Surface.Cavity}" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" CornerRadius="8" Padding="4">
+                                <ListBox ItemsSource="{Binding DayClasses}" SelectedItem="{Binding SelectedClass}" 
+                                         Background="Transparent" BorderThickness="0" Foreground="{StaticResource Hardware.Text.Primary}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="4,4" LastChildFill="False">
+                                                <StackPanel DockPanel.Dock="Left">
+                                                    <TextBlock Text="{Binding SubjectName}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                                    <TextBlock Text="{Binding DetailsFormatted}" FontSize="10" Foreground="{StaticResource Hardware.Text.Muted}"/>
+                                                </StackPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding FormattedTimeSlot}" 
+                                                           FontFamily="{StaticResource Hardware.Font.Mono}"
+                                                           FontSize="10" Foreground="{StaticResource Hardware.Accent.Orange}" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Border>
+
+                            <TextBlock Grid.Row="3" Text="{Binding SelectedScheduleDayName, StringFormat='CHI TIẾT CA HỌC - {0}'}" 
+                                       FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,10,0,8"/>
+
+                            <!-- Schedule Form -->
+                            <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="0,0,4,0">
+                                    <TextBlock Text="Tên môn học:" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                    <TextBox Text="{Binding ClassSubjectName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,6"/>
+
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Phòng học:" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                            <TextBox Text="{Binding ClassRoom, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Giảng viên:" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                            <TextBox Text="{Binding ClassLecturer, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Giờ bắt đầu (HH:mm):" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                            <TextBox Text="{Binding ClassStartTime, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Giờ kết thúc (HH:mm):" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                            <TextBox Text="{Binding ClassEndTime, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <TextBlock Text="Ghi chú thêm:" FontSize="10.5" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,0,0,3"/>
+                                    <TextBox Text="{Binding ClassNote, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <!-- Schedule Action Bar & Sync Status -->
+                            <StackPanel Grid.Row="5" Margin="0,10,0,0">
+                                <DockPanel LastChildFill="False">
+                                    <Button DockPanel.Dock="Left" Command="{Binding SaveClassCommand}" 
+                                            Style="{StaticResource BraunKeycapPrimaryButtonStyle}" Padding="14,6">
+                                        <TextBlock Text="💾 Lưu &amp; Đồng Bộ"/>
+                                    </Button>
+
+                                    <Button DockPanel.Dock="Right" Command="{Binding DeleteClassCommand}" 
+                                            Style="{StaticResource BraunKeycapDangerButtonStyle}"
+                                            IsEnabled="{Binding IsEditingClass}">
+                                        <TextBlock Text="🗑 Xóa Ca"/>
+                                    </Button>
+                                </DockPanel>
+
+                                <TextBlock Text="{Binding ScheduleSyncStatus}" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="10" Foreground="{StaticResource Hardware.Accent.Green}" 
+                                           FontWeight="SemiBold" Margin="0,6,0,0"
+                                           Visibility="{Binding HasScheduleSyncStatus, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- ============================================================ -->
+            <!-- TAB 4: 1-CLICK DESKTOP MAKEOVER                             -->
+            <!-- ============================================================ -->
+            <Grid Grid.Row="1" Visibility="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=Makeover}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,0,0,1" Padding="24,14">
+                    <StackPanel>
+                        <TextBlock Text="1-Click Desktop Makeover (Biến Hóa Màn Hình Nền)" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                        <TextBlock Text="Chọn 1 mẫu layout yêu thích: hệ thống tự động bật widget, đổi theme và sắp xếp tọa độ chính xác theo độ phân giải màn hình của bạn." 
+                                   FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,2,0,0"/>
+
+                        <!-- Makeover Feedback Banner -->
+                        <Border Background="{StaticResource Hardware.Surface.Cavity}" BorderBrush="{StaticResource Hardware.Accent.Green}" BorderThickness="1" CornerRadius="8" 
+                                Padding="12,7" Margin="0,10,0,0"
+                                Visibility="{Binding HasMakeoverStatus, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock Text="{Binding MakeoverStatusMessage}" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Hardware.Accent.Green}"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Bento Presets -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,16">
+                    <ItemsControl ItemsSource="{Binding MakeoverPresets}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource BentoCardStyle}" Margin="0,0,0,14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Preset Icon Squircle -->
+                                        <Border Grid.Column="0" Background="{StaticResource Hardware.Surface.Cavity}" Width="52" Height="52" CornerRadius="12" 
+                                                BorderBrush="{Binding AccentColorHex}" BorderThickness="1.5" Margin="0,0,16,0">
+                                            <TextBlock Text="{Binding Icon}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+
+                                        <!-- Preset Details -->
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Title}" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                                <Border Background="{StaticResource Hardware.Surface.Cavity}" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
+                                                    <TextBlock Text="{Binding Theme}" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="9" FontWeight="Bold" Foreground="{Binding AccentColorHex}"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Tagline}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Hardware.Accent.Orange}" Margin="0,3,0,0"/>
+                                            <TextBlock Text="{Binding Description}" FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                        </StackPanel>
+
+                                        <!-- Apply Button -->
+                                        <Button Grid.Column="2" 
+                                                Command="{Binding DataContext.ApplyMakeoverPresetCommand, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                                CommandParameter="{Binding Id}"
+                                                Style="{StaticResource BraunKeycapPrimaryButtonStyle}" Padding="16,9" VerticalAlignment="Center">
+                                            <TextBlock Text="✦ Áp Dụng Ngay"/>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- ============================================================ -->
+            <!-- TAB 5: CÀI ĐẶT HỆ THỐNG (SETTINGS)                           -->
+            <!-- ============================================================ -->
+            <Grid Grid.Row="1" Visibility="{Binding CurrentTab, Converter={StaticResource EqualityToVisibilityConverter}, ConverterParameter=Settings}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="0,0,0,1" Padding="24,14">
+                    <StackPanel>
+                        <TextBlock Text="Cài Đặt Hệ Thống &amp; Khởi Động" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                        <TextBlock Text="Cấu hình khởi động cùng Windows, System Tray và phím tắt toàn cục" FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,16">
+                    <StackPanel>
+                        <!-- Setting 1: Khởi động cùng Windows -->
+                        <Border Style="{StaticResource BentoCardStyle}" Margin="0,0,0,12">
+                            <DockPanel LastChildFill="False">
+                                <StackPanel DockPanel.Dock="Left">
+                                    <TextBlock Text="Khởi động cùng Windows" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                    <TextBlock Text="Tự động mở các widget trên Desktop mỗi khi bạn bật máy tính (HKCU Run Registry)" 
+                                               FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <CheckBox DockPanel.Dock="Right" IsChecked="{Binding IsStartupEnabled, Mode=TwoWay}" 
+                                          VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Setting 2: System Tray & Thu nhỏ khi bấm X -->
+                        <Border Style="{StaticResource BentoCardStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Hoạt động trong khay hệ thống (System Tray)" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                <TextBlock Text="Khi bấm nút Đóng (X) trên Dashboard, ứng dụng sẽ thu nhỏ xuống System Tray để giữ các Widget sống trên Desktop với mức RAM tối thiểu (chỉ ~15-25MB)." 
+                                           FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,3,0,6" TextWrapping="Wrap"/>
+                                <TextBlock Text="• Nhấp đúp vào icon System Tray để mở lại Dashboard." FontSize="10.5" Foreground="{StaticResource Hardware.Accent.Orange}"/>
+                                <TextBlock Text="• Nhấp chuột phải vào icon để truy cập menu thao tác nhanh hoặc Thoát hoàn toàn." FontSize="10.5" Foreground="{StaticResource Hardware.Accent.Orange}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Setting 3: Phím tắt Ghost Mode -->
+                        <Border Style="{StaticResource BentoCardStyle}" Margin="0,0,0,12">
+                            <DockPanel LastChildFill="False">
+                                <StackPanel DockPanel.Dock="Left">
+                                    <TextBlock Text="Phím tắt toàn cục Ghost Mode" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource Hardware.Text.Primary}"/>
+                                    <TextBlock Text="Bật/Tắt chế độ xuyên thấu chuột (WS_EX_TRANSPARENT) để thao tác thẳng xuống icon Desktop mà không bị vướng widget." 
+                                               FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <Border DockPanel.Dock="Right" Background="{StaticResource Hardware.Surface.Cavity}" BorderBrush="{StaticResource Hardware.Border.Outer}" BorderThickness="1" 
+                                        CornerRadius="6" Padding="10,6" VerticalAlignment="Center">
+                                    <TextBlock Text="Ctrl + Alt + W" FontFamily="{StaticResource Hardware.Font.Mono}" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource Hardware.Accent.Orange}"/>
+                                </Border>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Setting 4: Zero-Impact Gaming Mode -->
+                        <Border Style="{StaticResource BentoCardStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Fill="{StaticResource Hardware.Accent.Green}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Zero-Impact Gaming Mode (0% CPU Fullscreen)" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource Hardware.Accent.Green}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <TextBlock Text="Khi phát hiện bất kỳ game hoặc ứng dụng toàn màn hình nào (DWM Fullscreen), mọi widget lập tức dừng các timer đếm giây, ngắt canvas redraws và đưa mức tiêu thụ CPU về đúng 0.0%." 
+                                           FontSize="11" Foreground="{StaticResource Hardware.Text.Muted}" Margin="16,4,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

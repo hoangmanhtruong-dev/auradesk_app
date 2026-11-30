@@ -1,0 +1,246 @@
+<UserControl x:Class="OmniWidget.Packs.Base.Views.DigitalClockWidgetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="80" d:DesignWidth="172"
+             Width="172" Height="80">
+
+    <UserControl.Resources>
+        <!-- 6-Segment Braun Second Tick Style -->
+        <Style x:Key="BraunTickStyle" TargetType="Border">
+            <Setter Property="Width" Value="3"/>
+            <Setter Property="Height" Value="5"/>
+            <Setter Property="CornerRadius" Value="1"/>
+            <Setter Property="Margin" Value="0,0,2,0"/>
+            <Setter Property="Background" Value="#26262E"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                    <Setter Property="Background" Value="#FF6B00"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Tactile Format Keycap Button Style (Lumen/Braun Specular Glass Pill) -->
+        <Style x:Key="FormatKeycapButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#18181C"/>
+            <Setter Property="Foreground" Value="#A1A1AA"/>
+            <Setter Property="BorderBrush" Value="#24242A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Segoe UI Variable Text, sans-serif"/>
+            <Setter Property="FontSize" Value="8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="4,1"/>
+            <Setter Property="Height" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform x:Name="btnScale" ScaleX="1.0" ScaleY="1.0"/>
+                                    <TranslateTransform x:Name="btnTranslate" X="0" Y="0"/>
+                                </TransformGroup>
+                            </Border.RenderTransform>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="BorderBrush" Value="#383842"/>
+                                <Setter TargetName="btnBorder" Property="Background" Value="#202026"/>
+                                <Setter Property="Foreground" Value="#F5F5F7"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="btnBorder" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <TransformGroup>
+                                            <ScaleTransform ScaleX="0.97" ScaleY="0.97"/>
+                                            <TranslateTransform Y="1"/>
+                                        </TransformGroup>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <!-- Outer Bezel Chassis: Opaque vertical gradient #0D0D10 to #121215, 20 DIP squircle, 1 DIP #1AFFFFFF bezel -->
+    <Border x:Name="ChassisBorder"
+            Width="172" Height="80"
+            CornerRadius="20"
+            BorderThickness="1"
+            SnapsToDevicePixels="True">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#0D0D10" Offset="0.0"/>
+                <GradientStop Color="#121215" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="#1AFFFFFF"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="BorderBrush" Value="#2EFFFFFF"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <!-- Inner Top Highlight: #14FFFFFF top highlight border (1px specular machined rim) -->
+        <Border CornerRadius="19"
+                BorderThickness="1,1,1,0"
+                BorderBrush="#14FFFFFF"
+                Padding="10,6,10,6">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Row 0: Header (Live LED + LIVE CLOCK, Location, Format Keycap + Day tag) -->
+                <DockPanel Grid.Row="0" LastChildFill="False">
+                    <!-- Left: 5 DIP live green LED + label LIVE CLOCK + Location -->
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <Border Width="5" Height="5"
+                                CornerRadius="2.5"
+                                Background="#10B981"
+                                Margin="0,0,4,0"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Text="LIVE CLOCK"
+                                   FontFamily="Segoe UI Variable Text, Segoe UI, sans-serif"
+                                   FontSize="8.5"
+                                   FontWeight="Bold"
+                                   Foreground="#71717A"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text=" · " FontSize="8.5" Foreground="#4A4A52" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding LocationName}"
+                                   FontFamily="Segoe UI Variable Text, Segoe UI, sans-serif"
+                                   FontSize="8.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="#9E9EA6"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Right: 24H/12H Keycap Button + DayOfWeek Tag -->
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                        <Button Command="{Binding ToggleTimeFormatCommand}"
+                                Content="{Binding TimeFormatLabel}"
+                                ToolTip="Chuyển định dạng 24H / 12H"
+                                Style="{StaticResource FormatKeycapButtonStyle}"
+                                Margin="0,0,4,0"/>
+                        <Border Background="#18181C"
+                                BorderBrush="#24242A"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="5,1"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="{Binding DayOfWeek}"
+                                       FontFamily="Segoe UI Variable Text, Segoe UI, sans-serif"
+                                       FontSize="8.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="#A1A1AA"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </Border>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Row 1: Primary Time + Seconds Technical Stamp + Lumen Sun Horizon Arc -->
+                <Grid Grid.Row="1" VerticalAlignment="Center" Margin="0,1,0,1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding TimeHoursMinutes}"
+                                   FontSize="28"
+                                   FontWeight="SemiBold"
+                                   Foreground="#F5F5F7"
+                                   FontFamily="Bahnschrift, Segoe UI Variable Display, Segoe UI, sans-serif"
+                                   VerticalAlignment="Center"
+                                   SnapsToDevicePixels="True"/>
+
+                        <!-- Seconds in recessed #1C1C21 technical stamp with #FF6B00 -->
+                        <Border x:Name="SecondsStampBorder"
+                                Background="#1C1C21"
+                                BorderBrush="#2A2A33"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="3.5,1.5"
+                                Margin="5,0,0,3"
+                                VerticalAlignment="Bottom">
+                            <TextBlock x:Name="SecondsText"
+                                       Text="{Binding TimeSeconds}"
+                                       FontSize="10.5"
+                                       FontWeight="Bold"
+                                       Foreground="#FF6B00"
+                                       FontFamily="Cascadia Mono, Consolas, monospace"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Sun Horizon Arc (Lumen Sun Arc curve) -->
+                    <Grid Grid.Column="1" Width="36" Height="20" VerticalAlignment="Center" Margin="4,0,0,0" ToolTip="Vị trí Mặt Trời">
+                        <Path Data="M 2,17 A 16,16 0 0 1 34,17" 
+                              Stroke="#33FFFFFF" 
+                              StrokeThickness="1.2" 
+                              StrokeDashArray="1.5,1.5"/>
+                        <Line X1="0" Y1="17" X2="36" Y2="17" Stroke="#22FFFFFF" StrokeThickness="1"/>
+                        <Canvas Width="36" Height="20" SnapsToDevicePixels="True">
+                            <Ellipse Width="5" Height="5" 
+                                     Fill="#FFA834" 
+                                     Canvas.Left="{Binding SunXOffsetDip}" 
+                                     Canvas.Top="{Binding SunYOffsetDip}"/>
+                        </Canvas>
+                    </Grid>
+                </Grid>
+
+                <!-- Row 2: Footer (Monochrome Fluent Calendar Glyph + FormattedDate, Right Braun Segmented Indicator) -->
+                <DockPanel Grid.Row="2" LastChildFill="False" VerticalAlignment="Center">
+                    <!-- Left: Minimal monochrome calendar glyph + FormattedDate -->
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE787;"
+                                   FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets, Segoe UI Symbol"
+                                   FontSize="8.5"
+                                   Foreground="#71717A"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,4,0"/>
+                        <TextBlock Text="{Binding FormattedDate}"
+                                   FontFamily="Segoe UI Variable Text, Segoe UI, sans-serif"
+                                   FontSize="9"
+                                   FontWeight="Medium"
+                                   Foreground="#A1A1AA"
+                                   VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+
+                    <!-- Right: Braun 60-second segmented/tick indicator (6 discrete ticks) with #FF6B00 -->
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,1,0">
+                        <Border Style="{StaticResource BraunTickStyle}" Tag="{Binding IsTick1Active}"/>
+                        <Border Style="{StaticResource BraunTickStyle}" Tag="{Binding IsTick2Active}"/>
+                        <Border Style="{StaticResource BraunTickStyle}" Tag="{Binding IsTick3Active}"/>
+                        <Border Style="{StaticResource BraunTickStyle}" Tag="{Binding IsTick4Active}"/>
+                        <Border Style="{StaticResource BraunTickStyle}" Tag="{Binding IsTick5Active}"/>
+                        <Border Style="{StaticResource BraunTickStyle}" Tag="{Binding IsTick6Active}" Margin="0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

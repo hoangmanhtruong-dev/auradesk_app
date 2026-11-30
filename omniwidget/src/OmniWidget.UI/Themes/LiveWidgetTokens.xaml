@@ -1,0 +1,502 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:controls="clr-namespace:OmniWidget.UI.Controls">
+
+    <!-- ========================================================================= -->
+    <!-- OMNIWIDGET iOS LIVE WIDGET VISUAL TOKEN SYSTEM                            -->
+    <!-- Performance rule: 0% CPU Gaming Mode compliant.                         -->
+    <!-- No software DropShadowEffect / BlurEffect.                                -->
+    <!-- All animations are purely event-driven, one-shot with no infinite loops.  -->
+    <!-- Compatible with FrozenSolidColorBrushPool (immutable/static brush values).-->
+    <!-- ========================================================================= -->
+
+    <!-- ============================================================ -->
+    <!-- TYPOGRAPHY TOKENS                                            -->
+    <!-- Segoe UI Variable fonts and Segoe Fluent Icons               -->
+    <!-- ============================================================ -->
+    <FontFamily x:Key="LiveWidget.Font.Display">Segoe UI Variable Display, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="LiveWidget.Font.Text">Segoe UI Variable Text, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="LiveWidget.Font.Small">Segoe UI Variable Small, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="LiveWidget.Font.Icons">Segoe Fluent Icons, Segoe MDL2 Assets, Segoe UI Symbol</FontFamily>
+
+    <!-- Font sizes -->
+    <sys:Double x:Key="LiveWidget.FontSize.Display">22</sys:Double>
+    <sys:Double x:Key="LiveWidget.FontSize.Headline">16</sys:Double>
+    <sys:Double x:Key="LiveWidget.FontSize.Title">14</sys:Double>
+    <sys:Double x:Key="LiveWidget.FontSize.Body">12</sys:Double>
+    <sys:Double x:Key="LiveWidget.FontSize.Caption">11</sys:Double>
+    <sys:Double x:Key="LiveWidget.FontSize.Micro">10</sys:Double>
+    <sys:Double x:Key="LiveWidget.FontSize.Icon">14</sys:Double>
+    <sys:Double x:Key="LiveWidget.FontSize.IconSmall">12</sys:Double>
+
+    <!-- ============================================================ -->
+    <!-- SURFACES & PALETTE: OLED BASE, ELEVATED & TRANSLUCENT GLASS  -->
+    <!-- Base: #08080A / #0E0E12 | Elevated: #15151B                  -->
+    <!-- Translucent glass brush: ~92-95% opacity (#ED08080A / #F20E0E12)-->
+    <!-- ============================================================ -->
+    <Color x:Key="LiveWidget.Color.OledBase">#08080A</Color>
+    <Color x:Key="LiveWidget.Color.OledSubtle">#0E0E12</Color>
+    <Color x:Key="LiveWidget.Color.OledElevated">#15151B</Color>
+
+    <SolidColorBrush x:Key="LiveWidget.Surface.OledBase" Color="#08080A"/>
+    <SolidColorBrush x:Key="LiveWidget.Surface.OledSubtle" Color="#0E0E12"/>
+    <SolidColorBrush x:Key="LiveWidget.Surface.OledElevated" Color="#15151B"/>
+
+    <!-- Translucent Glass Brushes (macOS Sonoma Frost: ~73-80% opacity with crisp specular highlight) -->
+    <SolidColorBrush x:Key="LiveWidget.Surface.Glass" Color="#C2141826"/>
+    <SolidColorBrush x:Key="LiveWidget.Surface.GlassElevated" Color="#CC1A1F30"/>
+    <SolidColorBrush x:Key="LiveWidget.Surface.GlassCard" Color="#B81E2438"/>
+    <SolidColorBrush x:Key="LiveWidget.Surface.GlassSubtle" Color="#88141826"/>
+    <SolidColorBrush x:Key="LiveWidget.Surface.GlassHighlight" Color="#28FFFFFF"/>
+
+    <!-- ============================================================ -->
+    <!-- LUMEN FROSTED & LIQUID GLASS SYSTEM TOKENS                   -->
+    <!-- ============================================================ -->
+    <Color x:Key="Lumen.Color.GlassBackground">#BA141826</Color>
+    <Color x:Key="Lumen.Color.GlassCard">#A81C2236</Color>
+    <Color x:Key="Lumen.Color.AccentCoral">#FF4359</Color>
+    <Color x:Key="Lumen.Color.AccentSun">#FFA834</Color>
+    <Color x:Key="Lumen.Color.AccentTeal">#00D2A0</Color>
+
+    <SolidColorBrush x:Key="LumenGlassBackground" Color="#E608080C"/>
+    <SolidColorBrush x:Key="LumenGlassCard" Color="#CC121218"/>
+    <SolidColorBrush x:Key="LumenAccentCoral" Color="#FF4359"/>
+    <SolidColorBrush x:Key="LumenAccentSun" Color="#FFA834"/>
+    <SolidColorBrush x:Key="LumenAccentTeal" Color="#00D2A0"/>
+    <SolidColorBrush x:Key="LumenTextPrimary" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="LumenTextSecondary" Color="#9EA6BC"/>
+    <SolidColorBrush x:Key="LumenTextMuted" Color="#666E84"/>
+
+    <!-- Specular Highlight 1px Border Brush (gradient top light 35%, bottom 10%) -->
+    <LinearGradientBrush x:Key="LumenGlassBorder" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#59FFFFFF" Offset="0.0"/>
+        <GradientStop Color="#1AFFFFFF" Offset="0.5"/>
+        <GradientStop Color="#26FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LumenGlassBorderSubtle" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#33FFFFFF" Offset="0.0"/>
+        <GradientStop Color="#12FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- ============================================================ -->
+    <!-- BORDERS: WHITE 12% (#1FFFFFFF) AND 7% (#12FFFFFF)            -->
+    <!-- ============================================================ -->
+    <SolidColorBrush x:Key="LiveWidget.Border.White12" Color="#1FFFFFFF"/>
+    <SolidColorBrush x:Key="LiveWidget.Border.White7" Color="#12FFFFFF"/>
+    <SolidColorBrush x:Key="LiveWidget.Border.Glass" Color="#1FFFFFFF"/>
+    <SolidColorBrush x:Key="LiveWidget.Border.Subtle" Color="#12FFFFFF"/>
+    <SolidColorBrush x:Key="LiveWidget.Border.Active" Color="#33FFFFFF"/>
+
+    <!-- ============================================================ -->
+    <!-- SEMANTIC ACCENTS & SOFT VARIANTS                             -->
+    <!-- Cyan, Lime, Indigo, Orange, Red                              -->
+    <!-- ============================================================ -->
+    <!-- Cyan -->
+    <Color x:Key="LiveWidget.Color.Accent.Cyan">#00D2FF</Color>
+    <SolidColorBrush x:Key="LiveWidget.Accent.Cyan" Color="#00D2FF"/>
+    <SolidColorBrush x:Key="LiveWidget.Accent.CyanSoft" Color="#2600D2FF"/>
+
+    <!-- Lime -->
+    <Color x:Key="LiveWidget.Color.Accent.Lime">#00E676</Color>
+    <SolidColorBrush x:Key="LiveWidget.Accent.Lime" Color="#00E676"/>
+    <SolidColorBrush x:Key="LiveWidget.Accent.LimeSoft" Color="#2600E676"/>
+
+    <!-- Indigo -->
+    <Color x:Key="LiveWidget.Color.Accent.Indigo">#5856D6</Color>
+    <SolidColorBrush x:Key="LiveWidget.Accent.Indigo" Color="#5856D6"/>
+    <SolidColorBrush x:Key="LiveWidget.Accent.IndigoSoft" Color="#265856D6"/>
+
+    <!-- Orange -->
+    <Color x:Key="LiveWidget.Color.Accent.Orange">#FF9500</Color>
+    <SolidColorBrush x:Key="LiveWidget.Accent.Orange" Color="#FF9500"/>
+    <SolidColorBrush x:Key="LiveWidget.Accent.OrangeSoft" Color="#26FF9500"/>
+
+    <!-- Red -->
+    <Color x:Key="LiveWidget.Color.Accent.Red">#FF453A</Color>
+    <SolidColorBrush x:Key="LiveWidget.Accent.Red" Color="#FF453A"/>
+    <SolidColorBrush x:Key="LiveWidget.Accent.RedSoft" Color="#26FF453A"/>
+
+    <!-- ============================================================ -->
+    <!-- TEXT FOREGROUND BRUSHES                                      -->
+    <!-- ============================================================ -->
+    <SolidColorBrush x:Key="LiveWidget.Text.Primary" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="LiveWidget.Text.Secondary" Color="#9EA6BC"/>
+    <SolidColorBrush x:Key="LiveWidget.Text.Muted" Color="#666E84"/>
+    <SolidColorBrush x:Key="LiveWidget.Text.Disabled" Color="#40FFFFFF"/>
+
+    <!-- ============================================================ -->
+    <!-- GEOMETRY & CORNER RADII (12-16 DIPs iOS CURVATURE)           -->
+    <!-- ============================================================ -->
+    <CornerRadius x:Key="LiveWidget.CornerRadius.Surface">16</CornerRadius>
+    <CornerRadius x:Key="LiveWidget.CornerRadius.SurfaceSmall">12</CornerRadius>
+    <CornerRadius x:Key="LiveWidget.CornerRadius.Card">12</CornerRadius>
+    <CornerRadius x:Key="LiveWidget.CornerRadius.Chip">8</CornerRadius>
+    <CornerRadius x:Key="LiveWidget.CornerRadius.Pill">999</CornerRadius>
+    <CornerRadius x:Key="LiveWidget.CornerRadius.Track">4</CornerRadius>
+
+    <!-- Thickness -->
+    <Thickness x:Key="LiveWidget.Padding.Surface">12</Thickness>
+    <Thickness x:Key="LiveWidget.Padding.Card">10</Thickness>
+    <Thickness x:Key="LiveWidget.Padding.Chip">8,4</Thickness>
+    <Thickness x:Key="LiveWidget.Padding.Button">12,6</Thickness>
+    <Thickness x:Key="LiveWidget.BorderThickness.Inner">1</Thickness>
+
+    <!-- ============================================================ -->
+    <!-- ANIMATION EASING & DURATIONS                                 -->
+    <!-- 160-200ms BackEase / QuarticEase, event-driven, one-shot     -->
+    <!-- ============================================================ -->
+    <BackEase x:Key="LiveWidget.Ease.BackOut" Amplitude="0.35" EasingMode="EaseOut"/>
+    <QuarticEase x:Key="LiveWidget.Ease.QuarticOut" EasingMode="EaseOut"/>
+    <Duration x:Key="LiveWidget.Duration.Interaction">0:0:0.180</Duration>
+    <Duration x:Key="LiveWidget.Duration.Fast">0:0:0.160</Duration>
+
+    <!-- ============================================================ -->
+    <!-- TYPOGRAPHY STYLES                                            -->
+    <!-- Primary, Secondary, Muted, and Tabular Numeral TextBlock     -->
+    <!-- ============================================================ -->
+    <Style x:Key="LiveWidget.Text.PrimaryStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Text}"/>
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Primary}"/>
+        <Setter Property="FontSize" Value="{StaticResource LiveWidget.FontSize.Body}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.Text.SecondaryStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Text}"/>
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Secondary}"/>
+        <Setter Property="FontSize" Value="{StaticResource LiveWidget.FontSize.Caption}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.Text.MutedStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Text}"/>
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Muted}"/>
+        <Setter Property="FontSize" Value="{StaticResource LiveWidget.FontSize.Micro}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.Text.TabularNumeral" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource LiveWidget.Text.PrimaryStyle}">
+        <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.Text.TabularDisplay" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource LiveWidget.Text.TabularNumeral}">
+        <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Display}"/>
+        <Setter Property="FontSize" Value="{StaticResource LiveWidget.FontSize.Display}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- ============================================================ -->
+    <!-- REUSABLE ROOT SURFACE STYLE: LiveWidget.Surface              -->
+    <!-- iOS-like root surface with 16 DIP radius, 1px inner-looking  -->
+    <!-- border, no DropShadowEffect, RenderTransform ScaleTransform, -->
+    <!-- MouseEnter scale 1 -> 1.012 with subtle highlight,          -->
+    <!-- MouseLeave scale back to 1. 180ms ease, no continuous loops. -->
+    <!-- ============================================================ -->
+    <Style x:Key="LiveWidget.Surface" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Surface.Glass}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White12}"/>
+        <Setter Property="BorderThickness" Value="{StaticResource LiveWidget.BorderThickness.Inner}"/>
+        <Setter Property="CornerRadius" Value="{StaticResource LiveWidget.CornerRadius.Surface}"/>
+        <Setter Property="Padding" Value="{StaticResource LiveWidget.Padding.Surface}"/>
+        <Setter Property="ClipToBounds" Value="True"/>
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <EventTrigger RoutedEvent="UIElement.MouseEnter">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                         To="1.012"
+                                         Duration="{StaticResource LiveWidget.Duration.Interaction}"
+                                         EasingFunction="{StaticResource LiveWidget.Ease.BackOut}"/>
+                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                         To="1.012"
+                                         Duration="{StaticResource LiveWidget.Duration.Interaction}"
+                                         EasingFunction="{StaticResource LiveWidget.Ease.BackOut}"/>
+                        <ColorAnimation Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                        To="#33FFFFFF"
+                                        Duration="{StaticResource LiveWidget.Duration.Interaction}"
+                                        EasingFunction="{StaticResource LiveWidget.Ease.QuarticOut}"/>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="UIElement.MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                         To="1.0"
+                                         Duration="{StaticResource LiveWidget.Duration.Interaction}"
+                                         EasingFunction="{StaticResource LiveWidget.Ease.QuarticOut}"/>
+                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                         To="1.0"
+                                         Duration="{StaticResource LiveWidget.Duration.Interaction}"
+                                         EasingFunction="{StaticResource LiveWidget.Ease.QuarticOut}"/>
+                        <ColorAnimation Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                        To="#1FFFFFFF"
+                                        Duration="{StaticResource LiveWidget.Duration.Interaction}"
+                                        EasingFunction="{StaticResource LiveWidget.Ease.QuarticOut}"/>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Small Root Surface (12 DIP radius) -->
+    <Style x:Key="LiveWidget.Surface.Small" TargetType="{x:Type Border}" BasedOn="{StaticResource LiveWidget.Surface}">
+        <Setter Property="CornerRadius" Value="{StaticResource LiveWidget.CornerRadius.SurfaceSmall}"/>
+    </Style>
+
+    <!-- ============================================================ -->
+    <!-- INSET / LIVE ACTIVITY CARD STYLE                             -->
+    <!-- Nested card container with elevated background & 7% border  -->
+    <!-- ============================================================ -->
+    <Style x:Key="LiveWidget.Card.Inset" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Surface.GlassCard}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White7}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource LiveWidget.CornerRadius.Card}"/>
+        <Setter Property="Padding" Value="{StaticResource LiveWidget.Padding.Card}"/>
+        <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.Card.Elevated" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Surface.OledElevated}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White12}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource LiveWidget.CornerRadius.Card}"/>
+        <Setter Property="Padding" Value="{StaticResource LiveWidget.Padding.Card}"/>
+        <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+
+    <!-- ============================================================ -->
+    <!-- STATUS CHIP STYLE                                            -->
+    <!-- Compact badge / status pill for counters and indicators      -->
+    <!-- ============================================================ -->
+    <Style x:Key="LiveWidget.StatusChip" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Accent.CyanSoft}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White7}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource LiveWidget.CornerRadius.Chip}"/>
+        <Setter Property="Padding" Value="{StaticResource LiveWidget.Padding.Chip}"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.StatusChip.Success" TargetType="{x:Type Border}" BasedOn="{StaticResource LiveWidget.StatusChip}">
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Accent.LimeSoft}"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.StatusChip.Warning" TargetType="{x:Type Border}" BasedOn="{StaticResource LiveWidget.StatusChip}">
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Accent.OrangeSoft}"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.StatusChip.Danger" TargetType="{x:Type Border}" BasedOn="{StaticResource LiveWidget.StatusChip}">
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Accent.RedSoft}"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.StatusChip.Indigo" TargetType="{x:Type Border}" BasedOn="{StaticResource LiveWidget.StatusChip}">
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Accent.IndigoSoft}"/>
+    </Style>
+
+    <!-- ============================================================ -->
+    <!-- ICON TILE                                                    -->
+    <!-- Square container for Segoe Fluent Icons                      -->
+    <!-- ============================================================ -->
+    <Style x:Key="LiveWidget.IconTile" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Surface.GlassElevated}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White7}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource LiveWidget.CornerRadius.Chip}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.IconTile.Large" TargetType="{x:Type Border}" BasedOn="{StaticResource LiveWidget.IconTile}">
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="CornerRadius" Value="{StaticResource LiveWidget.CornerRadius.Card}"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.IconGlyph" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Icons}"/>
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Primary}"/>
+        <Setter Property="FontSize" Value="{StaticResource LiveWidget.FontSize.Icon}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ============================================================ -->
+    <!-- ICON BUTTON & TEXT BUTTON                                    -->
+    <!-- Tactile event-driven states (180ms ease, no infinite loops)  -->
+    <!-- ============================================================ -->
+    <!-- Icon Button (Round or rounded squircle for icon-only action) -->
+    <Style x:Key="LiveWidget.IconButton" TargetType="{x:Type Button}">
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Surface.OledElevated}"/>
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Primary}"/>
+        <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Icons}"/>
+        <Setter Property="FontSize" Value="{StaticResource LiveWidget.FontSize.IconSmall}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White12}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource LiveWidget.CornerRadius.Chip}"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
+                        </Border.RenderTransform>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource LiveWidget.Surface.GlassCard}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource LiveWidget.Border.Active}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.94" ScaleY="0.94"/>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource LiveWidget.Surface.OledSubtle}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Text Button -->
+    <Style x:Key="LiveWidget.TextButton" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Surface.OledElevated}"/>
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Primary}"/>
+        <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Text}"/>
+        <Setter Property="FontSize" Value="{StaticResource LiveWidget.FontSize.Caption}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="{StaticResource LiveWidget.Padding.Button}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White12}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource LiveWidget.CornerRadius.Chip}"
+                            Padding="{TemplateBinding Padding}"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform ScaleX="1.0" ScaleY="1.0"/>
+                        </Border.RenderTransform>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource LiveWidget.Surface.GlassCard}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource LiveWidget.Border.Active}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.96" ScaleY="0.96"/>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource LiveWidget.Surface.OledSubtle}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================ -->
+    <!-- PROGRESS BAR STYLE WITH ROUNDED TRACK                        -->
+    <!-- Clean, pill/capsule rounded track & fill without glow/blur   -->
+    <!-- ============================================================ -->
+    <Style x:Key="LiveWidget.ProgressBar" TargetType="{x:Type ProgressBar}">
+        <Setter Property="Height" Value="6"/>
+        <Setter Property="Background" Value="{StaticResource LiveWidget.Border.White7}"/>
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Accent.Cyan}"/>
+        <Setter Property="BorderBrush" Value="{x:Null}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ProgressBar}">
+                    <Border x:Name="PART_Track"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{StaticResource LiveWidget.CornerRadius.Track}"
+                            ClipToBounds="True">
+                        <Decorator x:Name="PART_Indicator"
+                                   HorizontalAlignment="Left">
+                            <Border Background="{TemplateBinding Foreground}"
+                                    CornerRadius="{StaticResource LiveWidget.CornerRadius.Track}"/>
+                        </Decorator>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Colored ProgressBar variants -->
+    <Style x:Key="LiveWidget.ProgressBar.Lime" TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource LiveWidget.ProgressBar}">
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Accent.Lime}"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.ProgressBar.Indigo" TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource LiveWidget.ProgressBar}">
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Accent.Indigo}"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.ProgressBar.Orange" TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource LiveWidget.ProgressBar}">
+        <Setter Property="Foreground" Value="{StaticResource LiveWidget.Accent.Orange}"/>
+    </Style>
+
+    <!-- ============================================================ -->
+    <!-- DIVIDER / SEPARATOR                                          -->
+    <!-- Ultra-subtle hairline divider                                -->
+    <!-- ============================================================ -->
+    <Style x:Key="LiveWidget.Divider" TargetType="{x:Type Rectangle}">
+        <Setter Property="Height" Value="1"/>
+        <Setter Property="Fill" Value="{StaticResource LiveWidget.Border.White7}"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="LiveWidget.Divider.Vertical" TargetType="{x:Type Rectangle}">
+        <Setter Property="Width" Value="1"/>
+        <Setter Property="Fill" Value="{StaticResource LiveWidget.Border.White7}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+    </Style>
+
+    <Style TargetType="{x:Type controls:LumenGlassPanel}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+    </Style>
+
+</ResourceDictionary>

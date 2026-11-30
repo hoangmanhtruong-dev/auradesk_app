@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OmniWidget.App/OmniWidget.App.csproj" />
+    <Project Path="src/OmniWidget.Core/OmniWidget.Core.csproj" />
+    <Project Path="src/OmniWidget.Packs/OmniWidget.Packs.csproj" />
+    <Project Path="src/OmniWidget.Store/OmniWidget.Store.csproj" />
+    <Project Path="src/OmniWidget.UI/OmniWidget.UI.csproj" />
+    <Project Path="src/OmniWidget.WidgetBoard/OmniWidget.WidgetBoard.csproj" />
+  </Folder>
+</Solution>

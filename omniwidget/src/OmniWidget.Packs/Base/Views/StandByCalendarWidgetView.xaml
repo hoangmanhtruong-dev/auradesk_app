@@ -1,0 +1,304 @@
+<UserControl x:Class="OmniWidget.Packs.Base.Views.StandByCalendarWidgetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="172" d:DesignWidth="356"
+             Width="356" Height="172">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/StandByWidgetTokens.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Tactile Nav Button Style -->
+            <Style x:Key="StandByNavButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource StandBy.Surface.Keycap}"/>
+                <Setter Property="Foreground" Value="{StaticResource StandBy.Text.Secondary}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource StandBy.Border.Keycap}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="FontFamily" Value="{StaticResource StandBy.Font.Mono}"/>
+                <Setter Property="FontSize" Value="8.5"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="5,1"/>
+                <Setter Property="Height" Value="18"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"
+                                    Padding="{TemplateBinding Padding}"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource StandBy.Border.KeycapHover}"/>
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource StandBy.Surface.OledElevated}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource StandBy.Text.Primary}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource StandBy.Surface.Stamp}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Calendar Day Cell Button Style with DataTriggers for Today / Dim / Selected -->
+            <Style x:Key="StandByDayCellButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="1,0.5"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="cellPill"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"
+                                    Padding="1"
+                                    SnapsToDevicePixels="True">
+                                <TextBlock x:Name="cellText"
+                                           Text="{Binding DayText}"
+                                           FontFamily="{StaticResource StandBy.Font.Mono}"
+                                           FontSize="9"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource StandBy.Text.Primary}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <!-- Dimmed Outside Month -->
+                                <DataTrigger Binding="{Binding IsCurrentMonth}" Value="False">
+                                    <Setter TargetName="cellText" Property="Foreground" Value="{StaticResource StandBy.Text.Dim}"/>
+                                    <Setter TargetName="cellText" Property="FontWeight" Value="Normal"/>
+                                </DataTrigger>
+
+                                <!-- Selected Day (not today) -->
+                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                    <Setter TargetName="cellPill" Property="Background" Value="{StaticResource StandBy.Surface.Subtle}"/>
+                                    <Setter TargetName="cellPill" Property="BorderBrush" Value="{StaticResource StandBy.Border.KeycapHover}"/>
+                                    <Setter TargetName="cellText" Property="Foreground" Value="{StaticResource StandBy.Text.Primary}"/>
+                                    <Setter TargetName="cellText" Property="FontWeight" Value="Bold"/>
+                                </DataTrigger>
+
+                                <!-- Today Cell: Lumen Coral Fill (#FF4359) -->
+                                <DataTrigger Binding="{Binding IsToday}" Value="True">
+                                    <Setter TargetName="cellPill" Property="Background" Value="#FF4359"/>
+                                    <Setter TargetName="cellPill" Property="BorderBrush" Value="#FF4359"/>
+                                    <Setter TargetName="cellText" Property="Foreground" Value="#FFFFFF"/>
+                                    <Setter TargetName="cellText" Property="FontWeight" Value="Bold"/>
+                                </DataTrigger>
+
+                                <!-- Hover on standard days -->
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsMouseOver" Value="True"/>
+                                        <Condition Property="IsEnabled" Value="True"/>
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="cellPill" Property="BorderBrush" Value="{StaticResource StandBy.Border.KeycapHover}"/>
+                                </MultiTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Outer Bezel Chassis: Opaque OLED #050507 to #0D0D10, 26 DIP squircle, 1 DIP #1AFFFFFF machined border -->
+    <Border x:Name="ChassisBorder"
+            Width="356" Height="172"
+            CornerRadius="26"
+            BorderThickness="1"
+            BorderBrush="{StaticResource StandBy.Border.Machine}"
+            Background="{StaticResource StandBy.ChassisGradient}"
+            SnapsToDevicePixels="True">
+
+        <!-- Inner Top Highlight: #14FFFFFF hairline top border (no blur, cheap hairline) -->
+        <Border CornerRadius="25"
+                BorderThickness="1,1,1,0"
+                BorderBrush="{StaticResource StandBy.Border.TopHighlight}"
+                Padding="14,10,14,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <!-- Left: Large Date Hero Section (approx 110 DIPs) -->
+                    <ColumnDefinition Width="112"/>
+                    <!-- Subtle 1 DIP Hairline Divider -->
+                    <ColumnDefinition Width="1"/>
+                    <!-- Right: Compact Full Month 7x6 Grid (approx 215 DIPs) -->
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ========================================================= -->
+                <!-- LEFT DATE HERO SECTION                                     -->
+                <!-- ========================================================= -->
+                <Grid Grid.Column="0" Margin="0,0,10,0">
+                    <Grid.RowDefinitions>
+                        <!-- Header Micro Tag -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Main Day Number & Weekday -->
+                        <RowDefinition Height="*"/>
+                        <!-- Footer Month & Status Badge -->
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Row 0: Micro Header Status -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="5" Height="5"
+                                CornerRadius="2.5"
+                                Background="{StaticResource StandBy.Accent.Orange}"
+                                Margin="0,0,5,0"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Text="STANDBY CAL"
+                                   FontFamily="{StaticResource StandBy.Font.Mono}"
+                                   FontSize="8.5"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource StandBy.Text.Tertiary}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Row 1: Huge Day Number & Weekday Name -->
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,2,0,2">
+                        <TextBlock Text="{Binding HeroDayNumber}"
+                                   FontSize="46"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource StandBy.Text.Primary}"
+                                   FontFamily="{StaticResource StandBy.Font.Display}"
+                                   LineHeight="46"
+                                   SnapsToDevicePixels="True"/>
+
+                        <TextBlock Text="{Binding HeroWeekdayName}"
+                                   FontSize="13.5"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource StandBy.Accent.Orange}"
+                                   FontFamily="{StaticResource StandBy.Font.Text}"
+                                   Margin="1,0,0,0"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+
+                    <!-- Row 2: Status Pill (Hôm nay / Tag) & Month/Year -->
+                    <StackPanel Grid.Row="2">
+                        <Border Background="{StaticResource StandBy.Surface.Keycap}"
+                                BorderBrush="{StaticResource StandBy.Border.Keycap}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="5,2"
+                                HorizontalAlignment="Left">
+                            <TextBlock Text="{Binding HeroStatusTag}"
+                                       FontFamily="{StaticResource StandBy.Font.Mono}"
+                                       FontSize="8"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource StandBy.Text.Secondary}"/>
+                        </Border>
+
+                        <TextBlock Text="{Binding HeroMonthYearText}"
+                                   FontFamily="{StaticResource StandBy.Font.Text}"
+                                   FontSize="10"
+                                   FontWeight="Medium"
+                                   Foreground="{StaticResource StandBy.Text.Tertiary}"
+                                   Margin="1,3,0,0"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Subtle 1 DIP Divider -->
+                <Border Grid.Column="1"
+                        Width="1"
+                        Background="{StaticResource StandBy.Border.SubtleDivider}"
+                        Margin="0,4,0,4"/>
+
+                <!-- ========================================================= -->
+                <!-- RIGHT FULL MONTH 7x6 COMPACT GRID                         -->
+                <!-- ========================================================= -->
+                <Grid Grid.Column="2" Margin="10,0,0,0">
+                    <Grid.RowDefinitions>
+                        <!-- Month/Year Title & Previous/Today/Next Tactile Controls -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Weekday Headers (T2..CN) -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- 42 Cells UniformGrid (6 rows x 7 cols) -->
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Row 0: Header with Tactile Controls -->
+                    <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,4">
+                        <!-- Left: Current Viewing Month/Year -->
+                        <TextBlock DockPanel.Dock="Left"
+                                   Text="{Binding CurrentDisplayMonthText}"
+                                   FontFamily="{StaticResource StandBy.Font.Text}"
+                                   FontSize="11.5"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource StandBy.Text.Primary}"
+                                   VerticalAlignment="Center"/>
+
+                        <!-- Right: Previous / Today / Next tactile buttons -->
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Command="{Binding PreviousMonthCommand}"
+                                    Content="‹"
+                                    ToolTip="Tháng trước"
+                                    Style="{StaticResource StandByNavButtonStyle}"
+                                    Width="18"
+                                    Margin="0,0,2,0"/>
+                            <Button Command="{Binding GoTodayCommand}"
+                                    Content="Hôm nay"
+                                    ToolTip="Trở về tháng hiện tại"
+                                    Style="{StaticResource StandByNavButtonStyle}"
+                                    Margin="0,0,2,0"/>
+                            <Button Command="{Binding NextMonthCommand}"
+                                    Content="›"
+                                    ToolTip="Tháng sau"
+                                    Style="{StaticResource StandByNavButtonStyle}"
+                                    Width="18"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Row 1: Weekday Column Headers (Monday to Sunday) -->
+                    <UniformGrid Grid.Row="1" Columns="7" Margin="0,0,0,2">
+                        <TextBlock Text="T2" FontFamily="{StaticResource StandBy.Font.Mono}" FontSize="8" FontWeight="Bold" Foreground="{StaticResource StandBy.Text.Tertiary}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="T3" FontFamily="{StaticResource StandBy.Font.Mono}" FontSize="8" FontWeight="Bold" Foreground="{StaticResource StandBy.Text.Tertiary}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="T4" FontFamily="{StaticResource StandBy.Font.Mono}" FontSize="8" FontWeight="Bold" Foreground="{StaticResource StandBy.Text.Tertiary}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="T5" FontFamily="{StaticResource StandBy.Font.Mono}" FontSize="8" FontWeight="Bold" Foreground="{StaticResource StandBy.Text.Tertiary}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="T6" FontFamily="{StaticResource StandBy.Font.Mono}" FontSize="8" FontWeight="Bold" Foreground="{StaticResource StandBy.Text.Tertiary}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="T7" FontFamily="{StaticResource StandBy.Font.Mono}" FontSize="8" FontWeight="Bold" Foreground="{StaticResource StandBy.Text.Tertiary}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="CN" FontFamily="{StaticResource StandBy.Font.Mono}" FontSize="8" FontWeight="Bold" Foreground="{StaticResource StandBy.Accent.Orange}" HorizontalAlignment="Center"/>
+                    </UniformGrid>
+
+                    <!-- Row 2: 42 Day Cells (UniformGrid 7 cols x 6 rows) -->
+                    <ItemsControl Grid.Row="2" ItemsSource="{Binding DayCells}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="7" Rows="6"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Command="{Binding DataContext.SelectCellCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource StandByDayCellButtonStyle}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Grid>
+        </Border>
+    </Border>
+</UserControl>

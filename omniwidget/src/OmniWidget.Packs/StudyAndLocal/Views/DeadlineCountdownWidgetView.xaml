@@ -1,0 +1,348 @@
+<UserControl x:Class="OmniWidget.Packs.StudyAndLocal.Views.DeadlineCountdownWidgetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:controls="clr-namespace:OmniWidget.UI.Controls;assembly=OmniWidget.UI"
+             mc:Ignorable="d" 
+             d:DesignHeight="80" d:DesignWidth="172"
+             Width="172" Height="80">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/LiveWidgetTokens.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+            <!-- Compact Icon Button based on LiveWidget.IconButton -->
+            <Style x:Key="LiveWidget.MicroIconButton" TargetType="{x:Type Button}" BasedOn="{StaticResource LiveWidget.IconButton}">
+                <Setter Property="Width" Value="16"/>
+                <Setter Property="Height" Value="16"/>
+                <Setter Property="FontSize" Value="7.5"/>
+                <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White7}"/>
+                <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Secondary}"/>
+            </Style>
+
+            <!-- Quick Day Offset Chip Button -->
+            <Style x:Key="LiveWidget.DayChipButton" TargetType="{x:Type Button}">
+                <Setter Property="Background" Value="{StaticResource LiveWidget.Surface.OledElevated}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White7}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Secondary}"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Padding" Value="4,0"/>
+                <Setter Property="Height" Value="17"/>
+                <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Text}"/>
+                <Setter Property="FontSize" Value="8"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="bd" 
+                                    Background="{TemplateBinding Background}" 
+                                    BorderBrush="{TemplateBinding BorderBrush}" 
+                                    BorderThickness="{TemplateBinding BorderThickness}" 
+                                    CornerRadius="3.5"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="{StaticResource LiveWidget.Surface.GlassCard}"/>
+                                    <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource LiveWidget.Border.Active}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Primary}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="{StaticResource LiveWidget.Surface.OledSubtle}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Compact Input TextBox Style -->
+            <Style x:Key="LiveWidget.CompactInput" TargetType="{x:Type TextBox}">
+                <Setter Property="Background" Value="{StaticResource LiveWidget.Surface.OledElevated}"/>
+                <Setter Property="Foreground" Value="{StaticResource LiveWidget.Text.Primary}"/>
+                <Setter Property="CaretBrush" Value="{StaticResource LiveWidget.Accent.Cyan}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource LiveWidget.Border.White7}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Text}"/>
+                <Setter Property="FontSize" Value="8.5"/>
+                <Setter Property="Padding" Value="4,1"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TextBox}">
+                            <Border x:Name="bd"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="3.5">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="0" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsFocused" Value="True">
+                                    <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource LiveWidget.Accent.Cyan}"/>
+                                    <Setter TargetName="bd" Property="Background" Value="{StaticResource LiveWidget.Surface.GlassCard}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Compact Save Action Button -->
+            <Style x:Key="LiveWidget.SaveButton" TargetType="{x:Type Button}">
+                <Setter Property="Background" Value="{StaticResource LiveWidget.Accent.Cyan}"/>
+                <Setter Property="Foreground" Value="#08080A"/>
+                <Setter Property="FontFamily" Value="{StaticResource LiveWidget.Font.Text}"/>
+                <Setter Property="FontSize" Value="8"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Padding" Value="7,0"/>
+                <Setter Property="Height" Value="17"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="bd"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="3.5"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Opacity" Value="0.88"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="bd" Property="Opacity" Value="0.7"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Lumen Frosted Glass Container: 172 x 80 DIPs (Medium 2x1) -->
+    <controls:LumenGlassPanel CornerRadius="20" Padding="9,6">
+        <Grid>
+            <!-- ============================================================ -->
+            <!-- 1. NORMAL VIEW MODE                                          -->
+            <!-- ============================================================ -->
+            <Grid Visibility="{Binding IsNormalMode, Converter={StaticResource BoolToVis}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Row 0: Top Title/Subject + Urgency Chip & Compact Navigation -->
+                <DockPanel Grid.Row="0" LastChildFill="True">
+                    <!-- Right: Urgency Chip & Compact Navigation Actions -->
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Contextual Urgency Chip without software effects -->
+                        <Border Background="{Binding UrgencyBackground}" 
+                                BorderBrush="{StaticResource LiveWidget.Border.White7}"
+                                BorderThickness="1"
+                                CornerRadius="3.5" 
+                                Padding="4,1" 
+                                Margin="0,0,3,0"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="{Binding UrgencyText}" 
+                                       FontFamily="{StaticResource LiveWidget.Font.Text}" 
+                                       FontSize="7" 
+                                       FontWeight="Bold" 
+                                       Foreground="{Binding UrgencyColor}"/>
+                        </Border>
+
+                        <!-- Previous -->
+                        <Button Command="{Binding PreviousDeadlineCommand}" 
+                                Style="{StaticResource LiveWidget.MicroIconButton}" 
+                                Margin="0,0,2,0" 
+                                ToolTip="Deadline trước">
+                            <TextBlock Text="&#xE76B;" FontFamily="{StaticResource LiveWidget.Font.Icons}"/>
+                        </Button>
+
+                        <!-- Next -->
+                        <Button Command="{Binding NextDeadlineCommand}" 
+                                Style="{StaticResource LiveWidget.MicroIconButton}" 
+                                Margin="0,0,2,0" 
+                                ToolTip="Deadline tiếp theo">
+                            <TextBlock Text="&#xE76C;" FontFamily="{StaticResource LiveWidget.Font.Icons}"/>
+                        </Button>
+
+                        <!-- Add -->
+                        <Button Command="{Binding ToggleAddModeCommand}" 
+                                Style="{StaticResource LiveWidget.MicroIconButton}" 
+                                Margin="0,0,2,0" 
+                                ToolTip="Thêm mốc mới">
+                            <TextBlock Text="&#xE710;" FontFamily="{StaticResource LiveWidget.Font.Icons}" Foreground="{StaticResource LiveWidget.Accent.Cyan}"/>
+                        </Button>
+
+                        <!-- Delete -->
+                        <Button Command="{Binding DeleteCurrentDeadlineCommand}" 
+                                Style="{StaticResource LiveWidget.MicroIconButton}" 
+                                ToolTip="Xóa mốc này">
+                            <TextBlock Text="&#xE74D;" FontFamily="{StaticResource LiveWidget.Font.Icons}" Foreground="{StaticResource LiveWidget.Accent.Red}"/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Left: Title & Subject -->
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,4,0">
+                        <TextBlock Text="{Binding Title}" 
+                                   FontFamily="{StaticResource LiveWidget.Font.Text}" 
+                                   FontSize="9" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="{StaticResource LiveWidget.Text.Primary}" 
+                                   TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding Title}"/>
+                        <TextBlock Text="{Binding Subject}" 
+                                   FontFamily="{StaticResource LiveWidget.Font.Text}" 
+                                   FontSize="7.5" 
+                                   Foreground="{StaticResource LiveWidget.Text.Muted}" 
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,0.5,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Row 1: Center Large Tabular FormattedCountdown -->
+                <DockPanel Grid.Row="1" VerticalAlignment="Center" LastChildFill="True">
+                    <TextBlock Text="{Binding FormattedCountdown}" 
+                               FontSize="15" 
+                               FontWeight="SemiBold" 
+                               Foreground="{Binding UrgencyColor}" 
+                               FontFamily="{StaticResource LiveWidget.Font.Display}"
+                               Style="{StaticResource LiveWidget.Text.TabularNumeral}"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+
+                <!-- Row 2: Bottom Rounded Progress Track plus Due Date/Counter -->
+                <StackPanel Grid.Row="2" VerticalAlignment="Center">
+                    <ProgressBar Value="{Binding ProgressPercent}" 
+                                 Minimum="0" Maximum="100" 
+                                 Height="3" 
+                                 Style="{StaticResource LiveWidget.ProgressBar}"
+                                 Foreground="{Binding UrgencyColor}" 
+                                 Margin="0,0,0,3"/>
+                    <DockPanel LastChildFill="False">
+                        <!-- Due Date with Calendar Glyph -->
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE787;" 
+                                       FontFamily="{StaticResource LiveWidget.Font.Icons}" 
+                                       FontSize="7.5" 
+                                       Foreground="{StaticResource LiveWidget.Text.Muted}" 
+                                       VerticalAlignment="Center" 
+                                       Margin="0,0,3,0"/>
+                            <TextBlock Text="{Binding DueDateFormatted}" 
+                                       FontFamily="{StaticResource LiveWidget.Font.Text}" 
+                                       FontSize="7.5" 
+                                       Foreground="{StaticResource LiveWidget.Text.Secondary}" 
+                                       VerticalAlignment="Center" 
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+
+                        <!-- Counter Pill -->
+                        <Border DockPanel.Dock="Right" 
+                                Background="{StaticResource LiveWidget.Border.White7}" 
+                                CornerRadius="3" 
+                                Padding="3.5,0.5" 
+                                VerticalAlignment="Center">
+                            <TextBlock Text="{Binding CounterText}" 
+                                       FontFamily="{StaticResource LiveWidget.Font.Text}" 
+                                       FontSize="7.5" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="{StaticResource LiveWidget.Text.Secondary}"/>
+                        </Border>
+                    </DockPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- ============================================================ -->
+            <!-- 2. QUICK ADD MODE                                            -->
+            <!-- ============================================================ -->
+            <Grid Visibility="{Binding IsAddMode, Converter={StaticResource BoolToVis}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Row 0: Header with Glyph, Title, Cancel Button -->
+                <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,2">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE710;" 
+                                   FontFamily="{StaticResource LiveWidget.Font.Icons}" 
+                                   FontSize="7.5" 
+                                   Foreground="{StaticResource LiveWidget.Accent.Cyan}" 
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,3,0"/>
+                        <TextBlock Text="THÊM DEADLINE" 
+                                   FontFamily="{StaticResource LiveWidget.Font.Text}" 
+                                   FontSize="8" 
+                                   FontWeight="Bold" 
+                                   Foreground="{StaticResource LiveWidget.Accent.Cyan}" 
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button DockPanel.Dock="Right" 
+                            Command="{Binding CancelAddModeCommand}" 
+                            Style="{StaticResource LiveWidget.MicroIconButton}" 
+                            ToolTip="Hủy">
+                        <TextBlock Text="&#xE711;" 
+                                   FontFamily="{StaticResource LiveWidget.Font.Icons}" 
+                                   FontSize="7" 
+                                   Foreground="{StaticResource LiveWidget.Text.Secondary}"/>
+                    </Button>
+                </DockPanel>
+
+                <!-- Row 1: Title Input -->
+                <TextBox Grid.Row="1" 
+                         Text="{Binding NewTitle, UpdateSourceTrigger=PropertyChanged}" 
+                         Style="{StaticResource LiveWidget.CompactInput}"
+                         Height="18"
+                         Margin="0,0,0,3"
+                         ToolTip="Nhập tên bài tập / đồ án"/>
+
+                <!-- Row 2: Subject Input + Days Chips + Save Button -->
+                <DockPanel Grid.Row="2" LastChildFill="False">
+                    <!-- Subject Input -->
+                    <TextBox DockPanel.Dock="Left" 
+                             Text="{Binding NewSubject, UpdateSourceTrigger=PropertyChanged}" 
+                             Style="{StaticResource LiveWidget.CompactInput}"
+                             Height="18" 
+                             Width="50"
+                             Margin="0,0,3,0"
+                             ToolTip="Môn học / Dự án"/>
+
+                    <!-- Days Preset Chips -->
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <Button Command="{Binding SetDaysOffsetCommand}" CommandParameter="1" Style="{StaticResource LiveWidget.DayChipButton}" Margin="0,0,2,0" ToolTip="Hạn 1 ngày">
+                            <TextBlock Text="1d"/>
+                        </Button>
+                        <Button Command="{Binding SetDaysOffsetCommand}" CommandParameter="3" Style="{StaticResource LiveWidget.DayChipButton}" Margin="0,0,2,0" ToolTip="Hạn 3 ngày">
+                            <TextBlock Text="3d"/>
+                        </Button>
+                        <Button Command="{Binding SetDaysOffsetCommand}" CommandParameter="7" Style="{StaticResource LiveWidget.DayChipButton}" Margin="0,0,3,0" ToolTip="Hạn 7 ngày">
+                            <TextBlock Text="7d"/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Save Button -->
+                    <Button DockPanel.Dock="Right" 
+                            Command="{Binding AddQuickDeadlineCommand}" 
+                            Style="{StaticResource LiveWidget.SaveButton}"
+                            ToolTip="Lưu deadline này">
+                        <TextBlock Text="Lưu"/>
+                    </Button>
+                </DockPanel>
+            </Grid>
+        </Grid>
+    </controls:LumenGlassPanel>
+</UserControl>

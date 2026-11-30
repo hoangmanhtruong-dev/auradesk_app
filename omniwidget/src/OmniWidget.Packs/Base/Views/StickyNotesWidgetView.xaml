@@ -1,0 +1,197 @@
+<UserControl x:Class="OmniWidget.Packs.Base.Views.StickyNotesWidgetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:controls="clr-namespace:OmniWidget.UI.Controls;assembly=OmniWidget.UI"
+             mc:Ignorable="d" 
+             d:DesignHeight="172" d:DesignWidth="172"
+             Width="172" Height="172">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/OmniWidget.UI;component/Themes/LiveWidgetTokens.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="GlassIconButton" TargetType="Button">
+                <Setter Property="Background" Value="#1AFFFFFF"/>
+                <Setter Property="Foreground" Value="{StaticResource LumenTextPrimary}"/>
+                <Setter Property="BorderBrush" Value="#25FFFFFF"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Width" Value="20"/>
+                <Setter Property="Height" Value="20"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="10"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="#33FFFFFF"/>
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#55FFFFFF"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Lumen Frosted Glass Container -->
+    <controls:LumenGlassPanel CornerRadius="20" Padding="10,8,10,8">
+        <Grid>
+            <Grid.RowDefinitions>
+                <!-- Row 0: Top Search Bar & Add Button -->
+                <RowDefinition Height="Auto"/>
+                <!-- Row 1: Notes Cards List -->
+                <RowDefinition Height="*"/>
+                <!-- Row 2: Footer Status -->
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Row 0: Search & Actions -->
+            <Grid Grid.Row="0" Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Search Input Box -->
+                <Border Grid.Column="0" 
+                        Background="#1AFFFFFF" 
+                        BorderBrush="#22FFFFFF" 
+                        BorderThickness="1" 
+                        CornerRadius="10" 
+                        Height="22" 
+                        Padding="6,1" 
+                        Margin="0,0,4,0">
+                    <Grid>
+                        <TextBox x:Name="SearchNotesBox"
+                                 Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" 
+                                 Background="Transparent" 
+                                 BorderThickness="0" 
+                                 Foreground="{StaticResource LumenTextPrimary}" 
+                                 FontSize="9.5" 
+                                 VerticalAlignment="Center"/>
+                        <TextBlock Text="Search notes..." 
+                                   Foreground="{StaticResource LumenTextMuted}" 
+                                   FontSize="9" 
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchNotesBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <!-- Add Note Button -->
+                <Button Grid.Column="1" 
+                        Command="{Binding AddNoteCommand}" 
+                        Style="{StaticResource GlassIconButton}"
+                        ToolTip="Thêm ghi chú mới">
+                    <TextBlock Text="+" FontSize="13" FontWeight="Bold" Foreground="{StaticResource LumenAccentTeal}" Margin="0,-1,0,0"/>
+                </Button>
+            </Grid>
+
+            <!-- Row 1: Notes List -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,0,4">
+                <ItemsControl ItemsSource="{Binding FilteredNotes}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#161822" 
+                                    BorderBrush="#20FFFFFF" 
+                                    BorderThickness="1" 
+                                    CornerRadius="10" 
+                                    Padding="7,5" 
+                                    Margin="0,0,0,5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Color Accent Pill -->
+                                    <Border Grid.Column="0" 
+                                            CornerRadius="2" 
+                                            Background="{Binding ColorHex}" 
+                                            Margin="0,2,0,2"/>
+
+                                    <!-- Note Text Content -->
+                                    <StackPanel Grid.Column="1" Margin="6,0,4,0">
+                                        <TextBlock Text="{Binding Title}" 
+                                                   FontSize="9.5" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="{StaticResource LumenTextPrimary}" 
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Content}" 
+                                                   FontSize="8.5" 
+                                                   Foreground="{StaticResource LumenTextSecondary}" 
+                                                   TextTrimming="CharacterEllipsis" 
+                                                   TextWrapping="Wrap"
+                                                   MaxHeight="26"
+                                                   Margin="0,1,0,0"/>
+                                    </StackPanel>
+
+                                    <!-- Delete Button -->
+                                    <Button Grid.Column="2" 
+                                            Command="{Binding DataContext.DeleteNoteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            Background="Transparent" 
+                                            BorderThickness="0" 
+                                            Padding="2" 
+                                            VerticalAlignment="Top"
+                                            Cursor="Hand"
+                                            ToolTip="Xóa ghi chú">
+                                        <TextBlock Text="✕" FontSize="8" Foreground="{StaticResource LumenTextMuted}"/>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Row 2: Footer -->
+            <DockPanel Grid.Row="2" LastChildFill="False">
+                <TextBlock DockPanel.Dock="Left" 
+                           Text="{Binding NotesCountText}" 
+                           FontSize="8.5" 
+                           FontWeight="Medium" 
+                           Foreground="{StaticResource LumenTextMuted}" 
+                           VerticalAlignment="Center"/>
+
+                <Button DockPanel.Dock="Right" 
+                        Command="{Binding OpenFolderCommand}"
+                        Background="Transparent" 
+                        BorderThickness="0" 
+                        Padding="0" 
+                        Cursor="Hand"
+                        ToolTip="Mở thư mục ghi chú">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="&#xED25;" FontFamily="{StaticResource LiveWidget.Font.Icons}" FontSize="8.5" Foreground="{StaticResource LumenTextMuted}" Margin="0,0,3,0"/>
+                        <TextBlock Text="Folder" FontSize="8.5" Foreground="{StaticResource LumenTextMuted}"/>
+                    </StackPanel>
+                </Button>
+            </DockPanel>
+        </Grid>
+    </controls:LumenGlassPanel>
+</UserControl>

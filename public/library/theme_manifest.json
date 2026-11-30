@@ -1,0 +1,606 @@
+{
+  "version": 2,
+  "generated_at": "2026-11-20T00:00:00Z",
+  "themes": [
+    {
+      "id": "obsidian-moon",
+      "name": "Obsidian Moon — Trăng Hắc Diệu Thạch",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "tech",
+      "category_title": "Lập trình & Công nghệ",
+      "preview_url": "library/previews/wallpaper-obsidian-moon.jpg",
+      "mode": "dark",
+      "accent": "#4E5D78",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-obsidian-moon.jpg",
+          "size": 77626,
+          "sha256": "5f1fd06ccaf6ff4652f1ebef8a610b3bd4bdc62727c7f6bf125ca839ae20ca99",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "dracula-vampire",
+      "name": "Dracula Vampire — Bóng Đêm Ma Cà Rồng",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "tech",
+      "category_title": "Lập trình & Công nghệ",
+      "preview_url": "library/previews/wallpaper-dracula-vampire.jpg",
+      "mode": "dark",
+      "accent": "#BD93F9",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-dracula-vampire.jpg",
+          "size": 107512,
+          "sha256": "0ba80355eff49ce0f932de69de5e017ef5e10e65e7c581e49848511b78b02b20",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "nordic-frost",
+      "name": "Nordic Frost — Băng Giá Phương Bắc",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "tech",
+      "category_title": "Lập trình & Công nghệ",
+      "preview_url": "library/previews/wallpaper-nordic-frost.jpg",
+      "mode": "dark",
+      "accent": "#88C0D0",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-nordic-frost.jpg",
+          "size": 100641,
+          "sha256": "e23bbf3f66f2251ad9ffbb2a0bcc38b2cab025432eae5e376ed9ad3133edcfe5",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "matrix-terminal",
+      "name": "Matrix Terminal — Mã Nguồn Ma Trận",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "tech",
+      "category_title": "Lập trình & Công nghệ",
+      "preview_url": "library/previews/wallpaper-matrix-terminal.jpg",
+      "mode": "dark",
+      "accent": "#00FF66",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-matrix-terminal.jpg",
+          "size": 117904,
+          "sha256": "85340f1e4200370a5f476b7e1917f3a5d79348eaf491ad0ef1b736dc1bc2ec11",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "monokai-pro",
+      "name": "Monokai Pro — Lập Trình Viên Hiện Đại",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "tech",
+      "category_title": "Lập trình & Công nghệ",
+      "preview_url": "library/previews/wallpaper-monokai-pro.jpg",
+      "mode": "dark",
+      "accent": "#FFD866",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-monokai-pro.jpg",
+          "size": 117055,
+          "sha256": "7a7361659f55b43c66eb5f96b98b22c2ba362466ad521cb65e556cf4109d5917",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "catppuccin-mocha",
+      "name": "Catppuccin Mocha — Cà Phê Ấm Nhẹ Nhàng",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "tech",
+      "category_title": "Lập trình & Công nghệ",
+      "preview_url": "library/previews/wallpaper-catppuccin-mocha.jpg",
+      "mode": "dark",
+      "accent": "#F5C2E7",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-catppuccin-mocha.jpg",
+          "size": 108846,
+          "sha256": "7e6fd08a9e3db547ab5d8901b67782b1d26cbc22e4474cb1b7d94a608a8554e7",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "autumn-maple",
+      "name": "Autumn Maple — Phong Thu",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "pastel",
+      "category_title": "Giao diện Sáng & Pastel",
+      "preview_url": "library/previews/wallpaper-autumn-maple.jpg",
+      "mode": "dark",
+      "accent": "#C2410C",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-autumn-maple.jpg",
+          "size": 50202,
+          "sha256": "dd37bd22bfcfd58c5f5794c112beb10f14144deb10c3364451a29f98a8b57adc",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "matcha-latte",
+      "name": "Matcha Latte — Trà Xanh Kem",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "pastel",
+      "category_title": "Giao diện Sáng & Pastel",
+      "preview_url": "library/previews/wallpaper-matcha-latte.jpg",
+      "mode": "light",
+      "accent": "#527873",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-matcha-latte.jpg",
+          "size": 45901,
+          "sha256": "ffee79b6c5859b80d090a50954e43ab8c17ad863325fc8642c10b1ebe8e7145f",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "peach-cream",
+      "name": "Peach Cream — Kem Đào",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "pastel",
+      "category_title": "Giao diện Sáng & Pastel",
+      "preview_url": "library/previews/wallpaper-peach-cream.jpg",
+      "mode": "light",
+      "accent": "#FB923C",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-peach-cream.jpg",
+          "size": 45490,
+          "sha256": "c67523b228143129b477b31f0ca9dfe3388090900363a5b9f6050687eb382693",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "lavender-mist",
+      "name": "Lavender Mist — Sương Oải Hương",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "pastel",
+      "category_title": "Giao diện Sáng & Pastel",
+      "preview_url": "library/previews/wallpaper-lavender-mist.jpg",
+      "mode": "light",
+      "accent": "#A855F7",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-lavender-mist.jpg",
+          "size": 45882,
+          "sha256": "8601a8d7c5bcddd248e4b70e027267ca660c2d736d1427af10e576715e375572",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "minimalist-paper",
+      "name": "Minimalist Paper — Giấy Tối Giản",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "pastel",
+      "category_title": "Giao diện Sáng & Pastel",
+      "preview_url": "library/previews/wallpaper-minimalist-paper.jpg",
+      "mode": "light",
+      "accent": "#334155",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-minimalist-paper.jpg",
+          "size": 49361,
+          "sha256": "0dedf77bcbf0ae37604c26023338ebb121ee64407d0c733c610083b9c61aabe7",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "sky-breeze",
+      "name": "Sky Breeze — Gió Cận Trời",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "pastel",
+      "category_title": "Giao diện Sáng & Pastel",
+      "preview_url": "library/previews/wallpaper-sky-breeze.jpg",
+      "mode": "light",
+      "accent": "#38BDF8",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-sky-breeze.jpg",
+          "size": 46121,
+          "sha256": "0b1cb1c6d4877704056652f50c0d462c8945ef31e0c784aa81aa3bcb5ac8d180",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "synthwave-80s",
+      "name": "Synthwave 80s — Thập Niên 80",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "retro",
+      "category_title": "Hoài cổ & Nghệ thuật",
+      "preview_url": "library/previews/wallpaper-synthwave-80s.jpg",
+      "mode": "dark",
+      "accent": "#EC4899",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-synthwave-80s.jpg",
+          "size": 99874,
+          "sha256": "e9fb27412ac86ba95a3532314d92f69209bfae458141f7ea640723d49d63df74",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "lofi-sunset",
+      "name": "Lo-Fi Sunset — Hoàng Hôn Lo-Fi",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "retro",
+      "category_title": "Hoài cổ & Nghệ thuật",
+      "preview_url": "library/previews/wallpaper-lofi-sunset.jpg",
+      "mode": "dark",
+      "accent": "#F97316",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-lofi-sunset.jpg",
+          "size": 113329,
+          "sha256": "ef006fc4a7bbd31a1d29fc5eb1cefde52f459a1767fc4ff00deefb44fdd1c1a4",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "gruvbox-warm",
+      "name": "Gruvbox Warm — Ấm Áp Tự Nhiên",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "retro",
+      "category_title": "Hoài cổ & Nghệ thuật",
+      "preview_url": "library/previews/wallpaper-gruvbox-warm.jpg",
+      "mode": "dark",
+      "accent": "#D79921",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-gruvbox-warm.jpg",
+          "size": 109790,
+          "sha256": "284379983d69106b1d8cd2ab2cd03fc840aeed1e51497a084999dc97495226af",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "sepia-vintage",
+      "name": "Sepia Vintage — Cổ Điển Sepia",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "retro",
+      "category_title": "Hoài cổ & Nghệ thuật",
+      "preview_url": "library/previews/wallpaper-sepia-vintage.jpg",
+      "mode": "light",
+      "accent": "#92400E",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-sepia-vintage.jpg",
+          "size": 102487,
+          "sha256": "d1c72f0e2990700c8bc396c12d891f0679bee8771e0743a6820a5c88d2dd5e45",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "pixel-forest",
+      "name": "Pixel Forest — Rừng Pixel 8-bit",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "retro",
+      "category_title": "Hoài cổ & Nghệ thuật",
+      "preview_url": "library/previews/wallpaper-pixel-forest.jpg",
+      "mode": "dark",
+      "accent": "#10B981",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-pixel-forest.jpg",
+          "size": 99832,
+          "sha256": "196284615c9b61bfff4fe08ee16fa0baf3b7d1fc988511f018ccae40f4ac22f9",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "vaporwave-dream",
+      "name": "Vaporwave Dream — Giấc Mơ Vaporwave",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "retro",
+      "category_title": "Hoài cổ & Nghệ thuật",
+      "preview_url": "library/previews/wallpaper-vaporwave-dream.jpg",
+      "mode": "dark",
+      "accent": "#2DD4BF",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-vaporwave-dream.jpg",
+          "size": 107967,
+          "sha256": "5af5f48cd2ad4a0e4fb86ee6866e50c652f9db1c1bd96e8375d696110410af9f",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "aurora-borealis",
+      "name": "Aurora Borealis — Cực Quang Phương Bắc",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "cosmic",
+      "category_title": "Vũ trụ & Huyền ảo",
+      "preview_url": "library/previews/wallpaper-aurora-borealis.jpg",
+      "mode": "dark",
+      "accent": "#10B981",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-aurora-borealis.jpg",
+          "size": 81617,
+          "sha256": "836548e7aff38888ec7a8050d5671eb6226c66eacc1155159a07eb1b64c826be",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "black-hole",
+      "name": "Black Hole — Hố Đen Vũ Trụ",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "cosmic",
+      "category_title": "Vũ trụ & Huyền ảo",
+      "preview_url": "library/previews/wallpaper-black-hole.jpg",
+      "mode": "dark",
+      "accent": "#EA580C",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-black-hole.jpg",
+          "size": 82935,
+          "sha256": "72b3cde74fdf5f08d565a90d7f4ca0e788693cefeeab3f818df1a550300572f5",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "nebula-violet",
+      "name": "Nebula Violet — Tinh Vân Tím Sẫm",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "cosmic",
+      "category_title": "Vũ trụ & Huyền ảo",
+      "preview_url": "library/previews/wallpaper-nebula-violet.jpg",
+      "mode": "dark",
+      "accent": "#8B5CF6",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-nebula-violet.jpg",
+          "size": 81144,
+          "sha256": "30137fad1983bdcc8dea7d3b45681952179c0ea8e095c698d2ab75834e47b549",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "eclipse-gold",
+      "name": "Eclipse Gold — Nhật Thực Vàng Kim",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "cosmic",
+      "category_title": "Vũ trụ & Huyền ảo",
+      "preview_url": "library/previews/wallpaper-eclipse-gold.jpg",
+      "mode": "dark",
+      "accent": "#EAB308",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-eclipse-gold.jpg",
+          "size": 88167,
+          "sha256": "5d2f2c524660fc511d3fac7b43e91c5dfd27cab64022c6693087bc887cf6ea5a",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "glassmorphism-prism",
+      "name": "Glassmorphism Prism — Lăng Kính Mờ Ảo",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "cosmic",
+      "category_title": "Vũ trụ & Huyền ảo",
+      "preview_url": "library/previews/wallpaper-glassmorphism-prism.jpg",
+      "mode": "dark",
+      "accent": "#818CF8",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-glassmorphism-prism.jpg",
+          "size": 84515,
+          "sha256": "c813099034b78954b1d5923c360cc149859f535d8a2debd2a27f6280f080415a",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    },
+    {
+      "id": "crimson-samurai",
+      "name": "Crimson Samurai — Samurai Đỏ Sẫm",
+      "author": "AuraDesk Procedural Engine",
+      "version": "1.0.0",
+      "type": "collection",
+      "category": "cosmic",
+      "category_title": "Vũ trụ & Huyền ảo",
+      "preview_url": "library/previews/wallpaper-crimson-samurai.jpg",
+      "mode": "dark",
+      "accent": "#DC2626",
+      "files": [
+        {
+          "kind": "wallpaper",
+          "path": "library/wallpapers/wallpaper-crimson-samurai.jpg",
+          "size": 79700,
+          "sha256": "54c89f80ee1fdb6bcfa7205feede9d274c2e12ffe3a645636aa29137d6bdf2c9",
+          "mime": "image/jpeg"
+        }
+      ],
+      "tier_required": "pro",
+      "price_cents": 0,
+      "currency": "USD",
+      "is_downloaded": true
+    }
+  ]
+}
