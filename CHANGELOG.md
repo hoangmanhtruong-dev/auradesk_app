@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.0
+
+### Mới
+
+- Thời tiết: tìm địa điểm tới cấp phường/xã ở Việt Nam và địa phương trên toàn cầu, tự dùng dữ liệu offline khi mất mạng, nút định vị vị trí hiện tại.
+- Dự báo 24 giờ và 7 ngày. Bảng chỉ số mới gồm UV, gió và hướng gió, độ ẩm, điểm sương, áp suất, lượng mưa và chất lượng không khí.
+- Xem trước desktop trực tiếp, phản chiếu hình nền, chế độ Sáng/Tối và màu nhấn đang áp dụng.
+- Trang widget trên desktop có khung xem trước phong cách kính mờ.
+- Hồ sơ desktop lưu và hoàn tác cả bố cục widget.
+
+### Cải thiện
+
+- Hình nền trong thư viện được nâng lên độ phân giải cao, kèm ảnh xem trước WebP nhẹ hơn.
+- Bản dịch tiếng Anh phủ đủ toàn bộ giao diện.
+
 ## 1.3.1 · Ứng viên phát hành
 
 - Khôi phục Pro trọn đời chỉ khi Microsoft Store hoặc bộ nhớ đệm bản quyền xác nhận add-on đang hoạt động có Product ID `auradesk_pro_lifetime`. Giữ nguyên quyền dùng thử 7 ngày.
